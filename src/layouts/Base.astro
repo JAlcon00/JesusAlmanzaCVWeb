@@ -2,6 +2,7 @@
 import '../styles/global.css';
 // Precarga de las fuentes latinas: evita el salto de layout cuando Geist sustituye a la fuente del sistema (CLS)
 import geistUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import DuotoneFilters from '../components/DuotoneFilters.astro';
 import { getContent, homePath, locales, person } from '../i18n';
 
 interface Props {
@@ -46,6 +47,9 @@ const jsonLd = {
     <meta name="theme-color" content="#f3e3d4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#014e64" media="(prefers-color-scheme: dark)" />
 
+    <!-- La extensión Dark Reader respeta esta marca y no recolorea el sitio, que ya trae tema oscuro -->
+    <meta name="darkreader-lock" />
+
     <meta property="og:type" content="profile" />
     <meta property="og:locale" content={c.ogLocale} />
     <meta property="og:title" content={title} />
@@ -73,6 +77,7 @@ const jsonLd = {
     >
       {c.ui.skip}
     </a>
+    <DuotoneFilters />
     <slot />
   </body>
 </html>

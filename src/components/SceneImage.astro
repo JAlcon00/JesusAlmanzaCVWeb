@@ -32,7 +32,7 @@ const src = getScene(name);
     class:list={['relative overflow-clip', fill ? 'h-full' : 'drift', className]}
     style={fill ? undefined : `aspect-ratio: ${aspect}`}
   >
-    <div class="scene relative isolate size-full">
+    <div class="scene size-full">
       <Image
         src={src}
         alt={alt}
@@ -46,30 +46,14 @@ const src = getScene(name);
 )}
 
 <style>
+  /* El gris entra al filtro de DuotoneFilters.astro, que le pone los colores del tema */
   .scene > img {
-    filter: grayscale(1) brightness(1.35) contrast(1.15);
+    filter: grayscale(1) brightness(1.35) contrast(1.15) url('#duotone-light');
   }
-  .scene::before,
-  .scene::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
+  :global([data-theme='dark']) .scene > img {
+    filter: grayscale(1) brightness(1.35) contrast(1.15) url('#duotone-dark');
   }
-  .scene::before {
-    background: #f3e3d4;
-    mix-blend-mode: multiply;
-  }
-  .scene::after {
-    background: var(--deep);
-    mix-blend-mode: screen;
-  }
-  /*
-   * Parallax: la foto se desplaza dentro de su marco, más lento que la página.
-   * Se mueve .scene completa (foto y tintas juntas): si solo se anima la <img>, Safari la saca del grupo
-   * de mezcla y en su lugar pinta un bloque liso de color Abyss.
-   */
+  /* Parallax: la foto se desplaza dentro de su marco, más lento que la página */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .drift {

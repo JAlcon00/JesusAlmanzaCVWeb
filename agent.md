@@ -65,6 +65,7 @@ Reglas: los bloques `.tone-*` redefinen los tokens de todo su contenido y se ven
 
 - Claro y oscuro desde el inicio, por variables CSS y atributo `data-theme` en `<html>`.
 - Por defecto sigue `prefers-color-scheme`; el toggle guarda la preferencia en `localStorage` (con try/catch).
+- `color-scheme: only light` y `darkreader-lock` evitan que el navegador o Dark Reader inviertan el tema claro. No quitarlos.
 - Un solo tema por página. Ninguna sección invierte el tema; los bloques `.tone-nebula` y `.tone-pulse` son color de marca, no un tema.
 
 ## 6. Movimiento
@@ -101,7 +102,7 @@ Retrato: sin marco ni elementos detrás (rechazado por el dueño: recuadro, nomb
 ## 6.1 Imágenes
 
 - Toda imagen de contenido pasa por `SceneImage.astro` (o `Portrait.astro`) y vive en `src/assets/`, nunca en `public/`, para que `astro:assets` la optimice.
-- Estilo: fotografía editorial en duotono de la paleta por CSS (`SceneImage.astro`: sombras Abyss, luces Silk), sin texto legible, sin logos y sin personas. Nada de fotos de stock genéricas ni capturas de UI falsas.
+- Estilo: fotografía editorial en duotono de la paleta con filtro SVG (`DuotoneFilters.astro`: sombras Abyss, luces Silk; nunca con capas CSS de color encima, porque un modo oscuro forzado las aclara y tapa la foto), sin texto legible, sin logos y sin personas. Nada de fotos de stock genéricas ni capturas de UI falsas.
 - Cada imagen lleva `alt` descriptivo en español y proporción fija (`aspect`) para CLS 0.
 - Si una imagen no existe, no se muestra nada: prohibidos los recuadros vacíos o de relleno.
 
