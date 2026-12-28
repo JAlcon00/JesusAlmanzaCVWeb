@@ -29,17 +29,19 @@ const src = getScene(name);
 
 {src && (
   <figure
-    class:list={['scene relative isolate overflow-clip', fill ? 'h-full' : 'drift', className]}
+    class:list={['relative overflow-clip', fill ? 'h-full' : 'drift', className]}
     style={fill ? undefined : `aspect-ratio: ${aspect}`}
   >
-    <Image
-      src={src}
-      alt={alt}
-      widths={[480, 800, 1200, 1456]}
-      sizes={sizes}
-      class="size-full object-cover"
-      loading="lazy"
-    />
+    <div class="scene relative isolate size-full">
+      <Image
+        src={src}
+        alt={alt}
+        widths={[480, 800, 1200, 1456]}
+        sizes={sizes}
+        class="size-full object-cover"
+        loading="lazy"
+      />
+    </div>
   </figure>
 )}
 
@@ -63,13 +65,17 @@ const src = getScene(name);
     background: var(--deep);
     mix-blend-mode: screen;
   }
-  /* Parallax: la foto se desplaza dentro de su marco, más lento que la página */
+  /*
+   * Parallax: la foto se desplaza dentro de su marco, más lento que la página.
+   * Se mueve .scene completa (foto y tintas juntas): si solo se anima la <img>, Safari la saca del grupo
+   * de mezcla y en su lugar pinta un bloque liso de color Abyss.
+   */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .drift {
         view-timeline: --scene;
       }
-      .drift > img {
+      .drift > .scene {
         animation: drift linear both;
         animation-timeline: --scene;
       }
