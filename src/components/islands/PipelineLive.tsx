@@ -133,6 +133,8 @@ export default function PipelineLive({ copy, records: RECORDS }: { copy: Pipelin
   const pos = pathFor(record)[step];
   const packet = packetCopy(copy, record, pos);
   const isFinal = pos === 4;
+  // Pulse marca los pasos donde interviene una persona
+  const isHuman = pos === 'review' || (pos === 2 && record.confidence < THRESHOLD_DEFAULT);
 
   return (
     <div
@@ -143,7 +145,7 @@ export default function PipelineLive({ copy, records: RECORDS }: { copy: Pipelin
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <p className="flex items-center gap-2 font-mono text-xs text-muted">
-          <span aria-hidden="true" className="live-dot inline-block size-2 rounded-full bg-mint" />
+          <span aria-hidden="true" className="live-dot inline-block size-2 rounded-full bg-ok" />
           {copy.title}
           <span className="hidden sm:inline">{copy.titleSuffix}</span>
         </p>
@@ -207,7 +209,11 @@ export default function PipelineLive({ copy, records: RECORDS }: { copy: Pipelin
                       transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 100, damping: 20 }}
                       className={[
                         'rounded-2xl border px-3 py-2',
-                        isFinal ? 'border-mint/40 bg-mint-soft' : 'border-accent/30 bg-accent-soft',
+                        isFinal
+                          ? 'border-ok/60 bg-ok-soft'
+                          : isHuman
+                            ? 'border-pulse/60 bg-pulse-soft'
+                            : 'border-accent/30 bg-accent-soft',
                       ].join(' ')}
                     >
                       <AnimatePresence mode="wait" initial={false}>
@@ -221,7 +227,7 @@ export default function PipelineLive({ copy, records: RECORDS }: { copy: Pipelin
                           <p
                             className={[
                               'flex items-center gap-1.5 font-mono text-[11px] leading-tight',
-                              isFinal ? 'text-mint-ink' : 'text-accent-ink',
+                              isFinal ? 'text-ok-ink' : isHuman ? 'text-pulse-ink' : 'text-accent-ink',
                             ].join(' ')}
                           >
                             {isFinal && <CheckCircle size={13} weight="fill" aria-hidden="true" />}

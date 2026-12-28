@@ -6,18 +6,17 @@
 
 Personal portfolio of **Jesús Almanza**, software and data engineer and IT Manager at Olson Capital. The site presents his work building AI-powered accounting-data pipelines, cloud data warehouses and BI backends for the financial sector.
 
-Bilingual (English / Spanish), static, and built with Astro, Tailwind CSS v4, React islands and Three.js.
+Bilingual (English / Spanish), static, and built with Astro, Tailwind CSS v4 and React islands.
 
 ![Portfolio preview](docs/preview.jpg)
 
 ## Highlights
 
-- **3D data core.** A fixed Three.js particle system that rotates as you scroll and changes shape by section: a chaotic cloud (raw ERP data), an ordered cube (the data warehouse) and a bar chart (decisions). It loads lazily after the page is visible.
 - **Interactive demos.** A live simulation of the MatchCount pipeline (ERP → Gemini agent → confidence threshold → human review → data warehouse → DashBI) and a confidence-threshold slider that routes sample accounts to automatic approval or human review.
 - **Scroll storytelling.** Reading-progress bar and active section in the nav, layered hero, word-by-word headings, count-up metrics, a timeline that draws itself and images that reveal with parallax. Built with CSS scroll-driven animations and `IntersectionObserver`, with no scroll listeners.
 - **Bilingual by design.** English at `/` and Spanish at `/es/` via Astro i18n routing, with `hreflang` alternates and a typed content contract so neither language can miss a string.
 - **Light and dark themes.** It follows the system preference and has a manual toggle. The palette keeps WCAG AA contrast in both themes.
-- **Accessible.** Semantic landmarks, skip link, visible focus, labelled controls, and `prefers-reduced-motion` respected everywhere (the 3D core renders as a still frame).
+- **Accessible.** Semantic landmarks, skip link, visible focus, labelled controls, and `prefers-reduced-motion` respected everywhere.
 
 ## Tech stack
 
@@ -26,7 +25,6 @@ Bilingual (English / Spanish), static, and built with Astro, Tailwind CSS v4, Re
 | Framework | [Astro 7](https://astro.build) (static output) |
 | Styling | [Tailwind CSS v4](https://tailwindcss.com) with CSS custom-property tokens |
 | Interactivity | React 19 islands + [Motion](https://motion.dev) |
-| 3D | [Three.js](https://threejs.org) |
 | Icons | [Phosphor Icons](https://phosphoricons.com) · tech logos from [Simple Icons](https://simpleicons.org) |
 | Typography | [Geist and Geist Mono](https://vercel.com/font) (self-hosted via Fontsource) |
 
@@ -61,7 +59,7 @@ src/
 ├── i18n/            All site copy: types.ts (contract), en.ts, es.ts, shared.ts
 ├── components/      Page sections (.astro) and visual building blocks
 │   └── islands/     Interactive React components (pipeline, threshold demo, copy email)
-├── lib/             dataCore.ts (Three.js scene) and scene image helpers
+├── lib/             scene image helpers
 ├── layouts/         Base.astro: head, SEO, JSON-LD, theme and global scripts
 ├── pages/           index.astro (English) and es/index.astro (Spanish)
 ├── styles/          global.css: design tokens, textures and scroll animations

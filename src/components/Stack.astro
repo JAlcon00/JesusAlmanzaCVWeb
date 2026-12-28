@@ -7,7 +7,6 @@ import {
   StackIcon as StackIcon,
 } from '@phosphor-icons/react/dist/ssr';
 import TechLogo from './TechLogo.astro';
-import Aurora from './Aurora.astro';
 import Words from './Words.astro';
 import { getContent } from '../i18n';
 
@@ -18,8 +17,11 @@ const groupIcons = { code: Code, brain: Brain, database: Database, stack: StackI
 const withLogo = stack.flatMap((g) => g.items).filter((t) => t.logo);
 ---
 
-<section id={c.ids.stack} aria-labelledby="stack-title" class="core-fog relative isolate overflow-clip py-20 md:py-28">
-  <Aurora variant="band" />
+<section
+  id={c.ids.stack}
+  aria-labelledby="stack-title"
+  class="tone-nebula relative isolate overflow-clip py-20 md:py-28"
+>
   <div class="container-page">
     <h2
       id="stack-title"

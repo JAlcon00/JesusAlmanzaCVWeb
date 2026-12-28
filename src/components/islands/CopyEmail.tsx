@@ -43,7 +43,7 @@ export default function CopyEmail({ email, copy: t }: { email: string; copy: Cop
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className={[
             'inline-flex items-center gap-2',
-            status === 'copied' ? 'text-mint-ink' : '',
+            status === 'copied' ? 'text-ok-ink' : '',
             status === 'error' ? 'text-accent-ink' : '',
           ].join(' ')}
         >

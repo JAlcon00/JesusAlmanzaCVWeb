@@ -31,25 +31,24 @@ Antes de importar una librería nueva: revisar `package.json`, dar el comando de
 - Inglés: americano, primera persona, verbos activos, sin rayas largas, mismas cifras reales que el español. CTA de contacto en inglés: "Get in touch".
 - Tras tocar copy: `npm run build` y revisar que `dist/index.html` (inglés) no tenga restos en español ni `dist/es/index.html` restos en inglés.
 
-## 3. Paleta (definida por el dueño)
+## 3. Paleta 60/30/10 (definida por el dueño el 2026-12-28)
 
 | Token | Hex | Rol | Uso permitido |
 |---|---|---|---|
-| Navy | `#0F172A` | Estructura y confianza | Texto principal en claro, fondo en oscuro, tiles de énfasis |
-| Off-white | `#F8FAFC` | Claridad | Fondo en claro, texto en oscuro |
-| Índigo | `#6366F1` | Acento de marca (único) | Rellenos, anillos de foco, gradientes sutiles, iconos grandes |
-| Pizarra | `#475569` | Texto secundario | Subtítulos, bordes, metadatos en modo claro |
-| Menta | `#10B981` | Éxito / live | SOLO métricas de impacto y estado "en ejecución". Nunca en botones ni en links |
+| Silk | `#F3E3D4` | 60% en modo claro | Fondo de página |
+| Abyss | `#014E64` | 60% en modo oscuro | Fondo de página; en claro, texto secundario, líneas e iconos |
+| Nebula | `#28AFCB` | 30% en ambos temas | Bloques completos (`.tone-nebula`: Perfil, Stack, DashBI), puntos de datos, estado correcto / en operación |
+| Pulse | `#FF3D8E` | 10% en ambos temas | Donde interviene una persona: botón primario, revisión humana, panel de Contacto (`.tone-pulse`) |
 
-Derivados obligatorios por contraste WCAG AA (ya calculados, no sustituir):
+Derivados por contraste WCAG AA (calculados, no sustituir):
 
-- Texto índigo sobre `#F8FAFC`: usar `#4F46E5` (6.0:1). `#6366F1` da 4.3:1 y no pasa en texto chico.
-- Botón primario: fondo `#4F46E5`, texto `#F8FAFC` en ambos temas. Hover `#4338CA`.
-- Texto índigo en oscuro: `#A5B4FC` / `#818CF8`.
-- Menta en claro: `#047857` texto chico, `#059669` cifras grandes. En oscuro `#34D399` / `#10B981`.
-- Pizarra `#475569` sobre navy NO pasa: en oscuro el secundario es `#94A3B8`.
+- Tinta `#011F29`: texto principal en claro y TODO el texto sobre Nebula (6.6:1) y Pulse (5.1:1). El blanco no pasa sobre Nebula (2.6:1) ni sobre Pulse en texto chico (3.3:1).
+- Texto en oscuro `#F1FAFB` (8.7:1), secundario `#B9DFE8` (6.5:1), iconos y acentos de texto `#8FD9E8`.
+- Superficies: `#FBF5EF` en claro, `#013B4C` en oscuro.
+- Nebula y Pulse nunca van como texto sobre Silk (2.1:1 y 2.7:1), ni Pulse sobre Abyss (2.8:1). Para texto o icono de revisión humana: `--pulse-ink` (`#B8165A` en claro, `#FFA6CA` en oscuro).
+- Botón primario: fondo Pulse, texto tinta. Hover `#FF73AE`. Dentro de un bloque de color: fondo tinta, texto claro.
 
-Regla: índigo es el único acento. Menta es semántica (logro / live), no decorativa. No se agregan colores fuera de esta tabla ni de las escalas slate/indigo/emerald equivalentes.
+Reglas: los bloques `.tone-*` redefinen los tokens de todo su contenido y se ven igual en ambos temas. No se agregan colores fuera de esta tabla ni de sus derivados. La paleta anterior (índigo, menta, navy, pizarra) queda descartada: no reintroducir.
 
 ## 4. Sistema de forma y layout
 
@@ -64,7 +63,7 @@ Regla: índigo es el único acento. Menta es semántica (logro / live), no decor
 
 - Claro y oscuro desde el inicio, por variables CSS y atributo `data-theme` en `<html>`.
 - Por defecto sigue `prefers-color-scheme`; el toggle guarda la preferencia en `localStorage` (con try/catch).
-- Un solo tema por página. Ninguna sección invierte el tema.
+- Un solo tema por página. Ninguna sección invierte el tema; los bloques `.tone-nebula` y `.tone-pulse` son color de marca, no un tema.
 
 ## 6. Movimiento
 
@@ -74,7 +73,7 @@ Regla: índigo es el único acento. Menta es semántica (logro / live), no decor
 - Revelado al hacer scroll: CSS `animation-timeline: view()` (clase `.reveal`), cero JS.
 - Prohibido `window.addEventListener('scroll')` y `useState` para valores continuos.
 - Máximo un marquee en toda la página (ya está en Stack).
-- Aurora: usar siempre `<Aurora variant="hero|panel|band" />`, nunca degradados sueltos. Máximo 4 superficies con aurora (hoy: hero, MatchCount, Stack, Contacto; el marco del retrato no cuenta). Nunca detrás de texto chico sin comprobar contraste AA. Prohibido `filter: blur()` en capas animadas.
+- Aurora: usar siempre `<Aurora />`, nunca degradados sueltos. Solo en el hero y solo en modo oscuro, en tono Nebula. Nunca sobre Silk ni sobre bloques de color. Prohibido `filter: blur()` en capas animadas.
 
 ## 6.2 Sistema de texturas "cyber-aurora" (maximalismo controlado)
 
@@ -84,13 +83,12 @@ Cada capa tiene un tope. Si una sección nueva necesita textura, reutiliza estas
 |---|---|---|
 | Grano de película | `body::after` fijo, SVG `feTurbulence`, opacidad 0.05 claro / 0.07 oscuro, `z-index: var(--z-grain)` | Global, una sola capa. Nunca animado |
 | Piso de retícula | `CyberGrid.astro`, perspectiva + `translateY` en loop | Solo hero (1 instancia) |
-| Aurora | `Aurora.astro` | Máx. 4 superficies (ver §6) |
+| Aurora | `Aurora.astro` | Solo hero, solo en oscuro (ver §6) |
 | Corchetes HUD | clase `.hud` | Máx. 3: diagrama del hero, demo de umbral, panel de contacto |
-| Scanlines CRT | clase `.scanlines` (color en `--scan`) | Tile de MatchCount; muy tenues en claro, visibles en oscuro |
+| Scanlines CRT | clase `.scanlines` (color en `--scan`) | Tile de MatchCount; muy tenues |
 | Borde iluminado | clase `.spotlight` + script en `Base.astro` (`--mx/--my`) | Tarjetas con borde; solo puntero fino |
-| Regla de datos | `DataRule.astro` | Máx. 2 entre secciones |
-| Velo sobre el núcleo 3D | clase `.core-fog` | Secciones con texto a todo el ancho (hoy: Stack) |
-| Riel de línea de tiempo | `.exp-rail` en `Experience.astro` | Solo Experiencia; nodo menta = puesto actual (estado real) |
+| Regla de datos | `DataRule.astro` | Máx. 2 entre secciones (hoy: 1, antes de Contacto) |
+| Riel de línea de tiempo | `.exp-rail` en `Experience.astro` | Solo Experiencia; nodo Nebula = puesto actual (estado real) |
 | Eyebrow que se decodifica | `[data-decode]` en `Hero.astro` | Solo el eyebrow del hero, una vez al cargar |
 
 Reglas:
@@ -114,14 +112,13 @@ Utilidades en `global.css`; todo con CSS scroll-driven animations o Intersection
 | Imágenes de escena | `.scene` (clip reveal) + `.scene > img` (parallax) | Las imágenes responden al scroll |
 | Botones magnéticos | `[data-magnetic]` + script en `Base.astro` | Feedback táctil; solo CTAs primarios |
 | Iconos duotone | `weight="duotone"` en iconos ≥ 20px | Profundidad con el acento de marca |
-| Núcleo de datos 3D | `DataCore.astro` + `src/lib/dataCore.ts` (Three.js, carga diferida en idle) | Hilo narrativo de toda la página: nube de datos crudos (hero) → cubo/data warehouse (Proyectos) → gráfica de barras/decisiones (Contacto). Rota con el scroll |
 
 Reglas: cada nueva animación debe caber en una de estas filas o justificar una nueva. Contenedores que envuelvan elementos animados con `view()` usan `overflow-clip`, nunca `overflow-hidden` (hidden crea un contenedor de scroll y congela el progreso de la animación). Todo respeta `prefers-reduced-motion` y `pointer: fine` donde aplica.
 
 ## 6.1 Imágenes
 
 - Toda imagen de contenido pasa por `SceneImage.astro` (o `Portrait.astro`) y vive en `src/assets/`, nunca en `public/`, para que `astro:assets` la optimice.
-- Estilo: fotografía editorial en tonos navy/índigo con acentos menta, sin texto legible, sin logos y sin personas. Nada de fotos de stock genéricas ni capturas de UI falsas.
+- Estilo: fotografía editorial en blanco y negro teñida con Nebula por CSS (`SceneImage.astro`), sin texto legible, sin logos y sin personas. Nada de fotos de stock genéricas ni capturas de UI falsas.
 - Cada imagen lleva `alt` descriptivo en español y proporción fija (`aspect`) para CLS 0.
 - Si una imagen no existe, no se muestra nada: prohibidos los recuadros vacíos o de relleno.
 
@@ -139,7 +136,7 @@ Reglas: cada nueva animación debe caber en una de estas filas o justificar una 
 - Contraste AA mínimo en ambos temas, incluyendo botones, chips y placeholders.
 - Skip link, landmarks (`header`, `main`, `footer`), un solo `h1`, jerarquía de headings sin saltos.
 - Iconos decorativos con `aria-hidden`; botones solo-icono con `aria-label`.
-- Foco visible: `outline` índigo de 2px con offset. Nunca `outline: none` sin reemplazo.
+- Foco visible: `outline` de 2px en `--accent` con offset. Nunca `outline: none` sin reemplazo.
 - Objetivos táctiles ≥ 44px.
 - Contenido de islas legible sin JS (SSR de Astro).
 

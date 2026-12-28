@@ -9,7 +9,6 @@ const c = getContent(Astro.currentLocale);
  * Retrato sin marco (PNG recortado en src/assets/portrait.png).
  *   - Luz de aurora sin bordes detrás de cabeza y hombros (degradados radiales que llegan a transparente).
  *   - La foto se desvanece hacia abajo con una máscara: el corte de la cintura nunca se ve como línea recta.
- *   - Rim light sutil en modo oscuro para separar el traje navy del fondo.
  *   - Parallax por capas con el puntero (--px/--py), solo puntero fino y sin reduced-motion.
  * Rechazado por el dueño: recuadro/marco, nombre gigante y anillo detrás. No reintroducir.
  */
@@ -85,21 +84,10 @@ const initials = person.name
     --px: 0;
     --py: 0;
 
-    /* Tokens del retrato (modo claro) */
-    --p-halo: rgb(99 102 241 / 0.22);
-    --p-halo-2: rgb(129 140 248 / 0.16);
-    --p-mint: rgb(16 185 129 / 0.1);
-    --p-rim: rgb(255 255 255 / 0);
-    --p-rim-glow: rgb(99 102 241 / 0);
-    --p-shadow: rgb(15 23 42 / 0.18);
-  }
-  :global([data-theme='dark']) .portrait {
-    --p-halo: rgb(99 102 241 / 0.42);
-    --p-halo-2: rgb(79 70 229 / 0.3);
-    --p-mint: rgb(16 185 129 / 0.14);
-    --p-rim: rgb(199 210 254 / 0.45);
-    --p-rim-glow: rgb(99 102 241 / 0.18);
-    --p-shadow: rgb(2 6 23 / 0.5);
+    /* Vive sobre el bloque Nebula, igual en ambos temas */
+    --p-halo: rgb(241 250 251 / 0.42);
+    --p-halo-2: rgb(241 250 251 / 0.2);
+    --p-shadow: rgb(1 31 41 / 0.2);
   }
 
   /* Luz de aurora sin bordes: cada degradado termina en transparente antes del límite de la capa */
@@ -109,8 +97,7 @@ const initials = person.name
     pointer-events: none;
     background:
       radial-gradient(closest-side at 50% 30%, var(--p-halo), transparent),
-      radial-gradient(closest-side at 72% 18%, var(--p-halo-2), transparent),
-      radial-gradient(closest-side at 22% 62%, var(--p-mint), transparent);
+      radial-gradient(closest-side at 72% 18%, var(--p-halo-2), transparent);
   }
 
   /* Disolución inferior: el corte de la foto se funde con la página */
@@ -118,11 +105,10 @@ const initials = person.name
     mask-image: linear-gradient(to bottom, black 62%, rgb(0 0 0 / 0.55) 80%, transparent 97%);
   }
 
-  /* Blanco y negro con contraste alto para dramatismo. La escala de grises va primero:
-     las sombras y el rim light que siguen conservan el tono índigo de la marca. */
+  /* Blanco y negro con contraste alto para dramatismo. La escala de grises va primero
+     para que la sombra que sigue conserve el tono de la marca. */
   .p-img {
-    filter: grayscale(1) contrast(1.14) brightness(1.03) drop-shadow(0 0 0.6px var(--p-rim))
-      drop-shadow(0 -2px 10px var(--p-rim-glow)) drop-shadow(0 22px 30px var(--p-shadow));
+    filter: grayscale(1) contrast(1.14) brightness(1.03) drop-shadow(0 22px 30px var(--p-shadow));
   }
 
   /* Profundidad por capas: la luz se mueve en sentido contrario a la persona */

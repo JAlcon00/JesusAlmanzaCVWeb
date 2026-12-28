@@ -48,11 +48,11 @@ export default function ConfidenceRouter({ copy, accounts }: { copy: RouterCopy;
         />
         <p aria-live="polite" className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
           <span className="inline-flex items-center gap-1.5">
-            <CheckCircle size={14} weight="fill" className="text-mint-ink" aria-hidden="true" />
+            <CheckCircle size={14} weight="fill" className="text-ok-ink" aria-hidden="true" />
             {autoCount} {copy.automatic}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <UserFocus size={14} className="text-accent-ink" aria-hidden="true" />
+            <UserFocus size={14} className="text-pulse-ink" aria-hidden="true" />
             {reviewCount} {copy.inReview}
           </span>
         </p>
@@ -77,9 +77,9 @@ export default function ConfidenceRouter({ copy, accounts }: { copy: RouterCopy;
                 <div className="flex min-h-9 items-center justify-between gap-3 text-sm">
                   <span className="flex min-w-0 items-center gap-2">
                     {auto ? (
-                      <CheckCircle size={16} weight="fill" className="shrink-0 text-mint-ink" aria-hidden="true" />
+                      <CheckCircle size={16} weight="fill" className="shrink-0 text-ok-ink" aria-hidden="true" />
                     ) : (
-                      <UserFocus size={16} className="shrink-0 text-accent-ink" aria-hidden="true" />
+                      <UserFocus size={16} className="shrink-0 text-pulse-ink" aria-hidden="true" />
                     )}
                     <span className={['truncate transition-colors duration-300', auto ? '' : 'text-muted'].join(' ')}>
                       {acc.source}

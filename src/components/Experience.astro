@@ -22,7 +22,7 @@ const { experience } = c;
     <div class="relative mt-14 md:mt-20 md:pl-10">
       <!-- Riel de la línea de tiempo: organiza los puestos y un pulso de luz lo recorre (solo desktop) -->
       <div aria-hidden="true" class="exp-rail absolute top-0 bottom-0 left-[5px] hidden w-px bg-line-strong md:block">
-        <span class="exp-rail-fill absolute inset-0 bg-gradient-to-b from-accent to-mint"></span>
+        <span class="exp-rail-fill absolute inset-0 bg-gradient-to-b from-accent to-ok"></span>
       </div>
 
       <ol class="flex flex-col gap-16 md:gap-24">
@@ -35,7 +35,7 @@ const { experience } = c;
                 aria-hidden="true"
                 class:list={[
                   'absolute top-[3.2rem] -left-10 hidden size-[11px] rounded-full md:block',
-                  current ? 'exp-node-live bg-mint' : 'border border-accent bg-bg',
+                  current ? 'exp-node-live bg-ok' : 'border border-accent bg-bg',
                 ]}
               />
               <header class="self-start md:sticky md:top-28 md:col-span-5 lg:col-span-4">
@@ -85,7 +85,7 @@ const { experience } = c;
 
 <style>
   .exp-node-live {
-    box-shadow: 0 0 0 4px var(--mint-soft);
+    box-shadow: 0 0 0 4px var(--ok-soft);
   }
   @media (prefers-reduced-motion: no-preference) {
     .exp-node-live {

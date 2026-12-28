@@ -9,7 +9,7 @@ const locale = c.locale === 'es' ? 'es-MX' : 'en-US';
 const format = (n: number) => n.toLocaleString(locale);
 ---
 
-<section id={c.ids.profile} aria-labelledby="perfil-title" class="py-20 md:py-28">
+<section id={c.ids.profile} aria-labelledby="perfil-title" class="tone-nebula overflow-x-clip py-20 md:py-28">
   <div class="container-page">
     <div class="grid grid-cols-1 items-start gap-10 md:grid-cols-12 md:gap-12">
       <div class="reveal max-w-[360px] md:col-span-5 md:max-w-[440px] lg:col-span-5">
@@ -34,7 +34,7 @@ const format = (n: number) => n.toLocaleString(locale);
           style={`animation-range: entry ${i * 6}% entry ${55 + i * 6}%`}
         >
           <dt class="mt-3 max-w-[26ch] text-sm leading-snug text-muted">{m.label}</dt>
-          <dd class="font-mono text-[clamp(2.2rem,4.5vw,3.4rem)] leading-none font-medium tracking-[-0.04em] text-mint-display tabular-nums">
+          <dd class="font-mono text-[clamp(2.2rem,4.5vw,3.4rem)] leading-none font-medium tracking-[-0.04em] text-ok-display tabular-nums">
             {m.prefix}
             <span data-count={m.value} data-locale={locale}>
               {format(m.value)}

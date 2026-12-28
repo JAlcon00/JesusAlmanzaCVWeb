@@ -8,7 +8,6 @@ import {
   PhoneIcon as Phone,
 } from '@phosphor-icons/react/dist/ssr';
 import CopyEmail from './islands/CopyEmail';
-import Aurora from './Aurora.astro';
 import Words from './Words.astro';
 import { getContent, mailtoHref, person } from '../i18n';
 
@@ -24,8 +23,7 @@ const links = [
 
 <section id={c.ids.contact} aria-labelledby="contact-title" class="py-20 md:py-28">
   <div class="container-page">
-    <div class="hud reveal relative isolate overflow-clip rounded-2xl border border-line bg-surface/55 px-6 py-14 md:px-14 md:py-20">
-      <Aurora variant="panel" class="contact-aurora" />
+    <div class="tone-pulse hud reveal relative isolate overflow-clip rounded-2xl px-6 py-14 md:px-14 md:py-20">
       <p class="font-mono text-xs tracking-[0.08em] text-muted uppercase">{contact.eyebrow}</p>
       <h2
         id="contact-title"
@@ -91,10 +89,3 @@ const links = [
     </div>
   </div>
 </section>
-
-<style>
-  /* Aurora anclada abajo a la derecha, lejos del titular, para no reducir contraste */
-  .contact-aurora {
-    transform: scaleY(-1);
-  }
-</style>

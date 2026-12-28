@@ -26,7 +26,7 @@ const nav = [
       aria-label={c.ui.navLabel}
       class="nav-glass relative flex h-14 items-center justify-between gap-3 overflow-hidden rounded-full border border-line pr-1.5 pl-4 md:h-16 md:pr-2 md:pl-6"
     >
-      <!-- Progreso de lectura: línea índigo que crece con el scroll de la página -->
+      <!-- Progreso de lectura: línea que crece con el scroll de la página -->
       <span
         aria-hidden="true"
         class="nav-progress pointer-events-none absolute inset-x-6 bottom-0 h-px bg-accent"
@@ -39,7 +39,7 @@ const nav = [
           class="flex items-baseline font-mono text-[15px] font-bold tracking-[-0.04em] whitespace-nowrap sm:text-[17px]"
         >
           <span data-scramble={first}>{first}</span>
-          <span class="wordmark-dot text-accent-ink">.</span>
+          <span class="wordmark-dot text-pulse">.</span>
           <span data-scramble={last}>{last}</span>
           <span class="wordmark-caret"></span>
         </span>
@@ -175,7 +175,7 @@ const nav = [
 </script>
 
 <style>
-  /* Cursor de terminal del wordmark: bloque índigo que parpadea en pasos (sin easing) */
+  /* Cursor de terminal del wordmark: bloque que parpadea en pasos (sin easing) */
   .wordmark-caret {
     display: inline-block;
     width: 0.55em;
@@ -197,12 +197,12 @@ const nav = [
   }
   .wordmark:hover .wordmark-dot,
   .wordmark:focus-visible .wordmark-dot {
-    color: var(--mint-ink);
+    color: var(--ok-ink);
   }
 
   /* Vidrio esmerilado (aproximación web, no Liquid Glass oficial de Apple) */
   .nav-glass {
-    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
     box-shadow:

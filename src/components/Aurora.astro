@@ -2,7 +2,7 @@
 /*
  * Aurora de marca: capas de degradados radiales difuminados que derivan lentamente.
  * Solo CSS (transform + opacity), sin JS ni librerías. Se congela con prefers-reduced-motion.
- * Colores exclusivamente de la paleta (índigo acento, menta semántico, navy estructura).
+ * Colores exclusivamente de la paleta (un solo tono: Nebula).
  *
  * variant:
  *  - hero:  cortina amplia detrás del hero; se desvanece al hacer scroll (scroll-driven).
@@ -28,19 +28,18 @@ const { variant = 'panel', class: className = '' } = Astro.props;
 </div>
 
 <style>
+  /* En claro no se muestra: el azul translúcido ensucia el tono de Silk */
   .aurora {
-    --a-indigo: rgb(99 102 241 / 0.34);
-    --a-violet: rgb(129 140 248 / 0.26);
-    --a-mint: rgb(16 185 129 / 0.16);
-    --a-ribbon: rgb(99 102 241 / 0.18);
+    display: none;
     isolation: isolate;
   }
 
   :global([data-theme='dark']) .aurora {
-    --a-indigo: rgb(99 102 241 / 0.42);
-    --a-violet: rgb(79 70 229 / 0.4);
-    --a-mint: rgb(16 185 129 / 0.2);
-    --a-ribbon: rgb(129 140 248 / 0.22);
+    display: block;
+    --a-1: rgb(40 175 203 / 0.34);
+    --a-2: rgb(40 175 203 / 0.2);
+    --a-3: rgb(40 175 203 / 0.16);
+    --a-ribbon: rgb(40 175 203 / 0.18);
   }
 
   /* Sin filter: blur (Chrome recorta el desenfoque en los bordes de la capa y deja cortes visibles).
@@ -56,7 +55,7 @@ const { variant = 'panel', class: className = '' } = Astro.props;
     aspect-ratio: 1.3;
     top: -18%;
     right: -8%;
-    background: radial-gradient(closest-side, var(--a-indigo), rgb(99 102 241 / 0.08) 55%, transparent);
+    background: radial-gradient(closest-side, var(--a-1), rgb(40 175 203 / 0.08) 55%, transparent);
     animation: drift-a 26s ease-in-out infinite alternate;
   }
   .aurora-blob--b {
@@ -64,7 +63,7 @@ const { variant = 'panel', class: className = '' } = Astro.props;
     aspect-ratio: 1.6;
     top: 8%;
     right: 26%;
-    background: radial-gradient(closest-side, var(--a-violet), rgb(99 102 241 / 0.05) 60%, transparent);
+    background: radial-gradient(closest-side, var(--a-2), rgb(40 175 203 / 0.05) 60%, transparent);
     animation: drift-b 32s ease-in-out infinite alternate;
   }
   .aurora-blob--c {
@@ -72,7 +71,7 @@ const { variant = 'panel', class: className = '' } = Astro.props;
     aspect-ratio: 1.5;
     top: 22%;
     left: -10%;
-    background: radial-gradient(closest-side, var(--a-mint), transparent);
+    background: radial-gradient(closest-side, var(--a-3), transparent);
     animation: drift-c 38s ease-in-out infinite alternate;
   }
   /* Cinta diagonal: la "cortina" característica de una aurora */
@@ -83,7 +82,7 @@ const { variant = 'panel', class: className = '' } = Astro.props;
     left: 20%;
     background:
       radial-gradient(closest-side at 38% 50%, var(--a-ribbon), transparent),
-      radial-gradient(closest-side at 70% 50%, var(--a-mint), transparent);
+      radial-gradient(closest-side at 70% 50%, var(--a-3), transparent);
     transform: rotate(-12deg);
     animation: ribbon 22s ease-in-out infinite alternate;
     opacity: 0.8;

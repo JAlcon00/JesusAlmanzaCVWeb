@@ -6,82 +6,122 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Tokens de la paleta del dueño (ver agent.md §3).
- * Los derivados (#4F46E5, #047857, #94A3B8...) existen solo para cumplir contraste WCAG AA.
+ * Paleta del dueño, 60/30/10 (ver agent.md §3).
+ *   60% fondo:   Silk #F3E3D4 en claro, Abyss #014E64 en oscuro
+ *   30% bloques: Nebula #28AFCB (.tone-nebula)
+ *   10% acento:  Pulse #FF3D8E (botones, revisión humana, .tone-pulse)
+ * Los demás tonos son derivados de estos cuatro para cumplir contraste WCAG AA.
  */
 :root {
-  --bg: #f8fafc;
-  --surface: #f1f5f9;
-  --surface-strong: #e2e8f0;
-  --ink: #0f172a;
-  --muted: #475569;
-  --line: rgb(15 23 42 / 0.1);
-  --line-strong: rgb(15 23 42 / 0.18);
+  --bg: #f3e3d4;
+  --surface: #fbf5ef;
+  --surface-strong: #e9d3bf;
+  --ink: #011f29;
+  --muted: #014e64;
+  --line: rgb(1 78 100 / 0.2);
+  --line-strong: rgb(1 78 100 / 0.38);
 
-  --accent: #6366f1;
-  --accent-ink: #4f46e5;
-  --accent-soft: rgb(99 102 241 / 0.1);
-  --btn: #4f46e5;
-  --btn-hover: #4338ca;
-  --btn-ink: #f8fafc;
+  --accent: #014e64;
+  --accent-ink: #014e64;
+  --accent-soft: rgb(40 175 203 / 0.22);
+  --btn: #ff3d8e;
+  --btn-hover: #ff73ae;
+  --btn-ink: #011f29;
 
-  --mint: #10b981;
-  --mint-ink: #047857;
-  --mint-display: #059669;
-  --mint-soft: rgb(16 185 129 / 0.12);
+  /* Dato correcto / en operación */
+  --ok: #28afcb;
+  --ok-ink: #014e64;
+  --ok-display: #014e64;
+  --ok-soft: rgb(40 175 203 / 0.26);
 
-  /* Tile de énfasis: navy en ambos temas para dar ancla visual */
-  --deep: #0f172a;
-  --deep-ink: #f8fafc;
-  --deep-muted: #94a3b8;
+  /* Pulse: donde interviene una persona */
+  --pulse: #ff3d8e;
+  --pulse-ink: #b8165a;
+  --pulse-soft: rgb(255 61 142 / 0.14);
 
-  --shadow-tint: 15 23 42;
+  --deep: #014e64;
+  --deep-ink: #f1fafb;
+  --deep-muted: #b9dfe8;
+
+  --shadow-tint: 1 31 41;
 
   /* Escala z-index (agent.md §4). Único lugar donde se definen capas. */
-  --z-scene: -1; /* núcleo de datos 3D: encima del fondo de la página, debajo de todo el contenido */
   --z-grain: 30;
   --z-nav: 40;
   --z-skip: 50;
 
-  /* Sistema de texturas cyber-aurora (ver agent.md §6.2) */
-  --grain-opacity: 0.05;
-  --grid-line: rgb(79 70 229 / 0.16);
-  --hud: rgb(79 70 229 / 0.55);
-  --spot: rgb(99 102 241 / 0.55);
+  /* Sistema de texturas (ver agent.md §6.2) */
+  --grain-opacity: 0.04;
+  --grid-line: rgb(1 78 100 / 0.12);
+  --hud: rgb(1 78 100 / 0.55);
+  --spot: rgb(40 175 203 / 0.9);
   --scan: rgb(255 255 255 / 0.035);
 
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #0f172a;
-  --surface: #162033;
-  --surface-strong: #1e293b;
-  --ink: #f8fafc;
-  --muted: #94a3b8;
-  --line: rgb(248 250 252 / 0.08);
-  --line-strong: rgb(248 250 252 / 0.16);
+  --bg: #014e64;
+  --surface: #013b4c;
+  --surface-strong: #02647f;
+  --ink: #f1fafb;
+  --muted: #b9dfe8;
+  --line: rgb(185 223 232 / 0.2);
+  --line-strong: rgb(185 223 232 / 0.4);
 
-  --accent: #6366f1;
-  --accent-ink: #a5b4fc;
-  --accent-soft: rgb(99 102 241 / 0.16);
+  --accent: #28afcb;
+  --accent-ink: #8fd9e8;
+  --accent-soft: rgb(40 175 203 / 0.2);
 
-  --mint-ink: #34d399;
-  --mint-display: #34d399;
-  --mint-soft: rgb(16 185 129 / 0.14);
+  --ok-ink: #8fd9e8;
+  --ok-display: #8fd9e8;
+  --ok-soft: rgb(40 175 203 / 0.26);
 
-  --deep: #0b1222;
-  --deep-ink: #f8fafc;
-  --deep-muted: #94a3b8;
+  --pulse-ink: #ffa6ca;
+  --pulse-soft: rgb(255 61 142 / 0.2);
 
-  --shadow-tint: 2 6 23;
+  --deep: #013b4c;
 
-  --grain-opacity: 0.07;
-  --grid-line: rgb(129 140 248 / 0.18);
-  --hud: rgb(165 180 252 / 0.6);
-  --spot: rgb(129 140 248 / 0.7);
+  --grain-opacity: 0.05;
+  --grid-line: rgb(40 175 203 / 0.2);
+  --hud: rgb(143 217 232 / 0.6);
+  --spot: rgb(143 217 232 / 0.8);
 
   color-scheme: dark;
+}
+
+/*
+ * Bloques de color sólido. Redefinen los tokens para todo su contenido, iguales en ambos temas.
+ * Sobre Nebula y Pulse el texto siempre es tinta oscura: el blanco no cumple AA.
+ */
+.tone-nebula,
+.tone-pulse {
+  --ink: #011f29;
+  --muted: #012a37;
+  --line: rgb(1 31 41 / 0.26);
+  --line-strong: rgb(1 31 41 / 0.5);
+  --accent: #011f29;
+  --accent-ink: #011f29;
+  --accent-soft: rgb(1 31 41 / 0.12);
+  --btn: #011f29;
+  --btn-hover: #014e64;
+  --btn-ink: #f1fafb;
+  --ok-ink: #011f29;
+  --ok-display: #011f29;
+  --hud: rgb(1 31 41 / 0.6);
+  --spot: rgb(241 250 251 / 0.9);
+  background-color: var(--bg);
+  color: var(--ink);
+}
+.tone-nebula {
+  --bg: #28afcb;
+  --surface: #5fc5da;
+}
+.tone-pulse {
+  --bg: #ff3d8e;
+  --surface: #ff73ae;
+  --line: rgb(1 31 41 / 0.45);
+  --line-strong: rgb(1 31 41 / 0.7);
 }
 
 @theme inline {
@@ -98,10 +138,13 @@
   --color-btn: var(--btn);
   --color-btn-hover: var(--btn-hover);
   --color-btn-ink: var(--btn-ink);
-  --color-mint: var(--mint);
-  --color-mint-ink: var(--mint-ink);
-  --color-mint-display: var(--mint-display);
-  --color-mint-soft: var(--mint-soft);
+  --color-ok: var(--ok);
+  --color-ok-ink: var(--ok-ink);
+  --color-ok-display: var(--ok-display);
+  --color-ok-soft: var(--ok-soft);
+  --color-pulse: var(--pulse);
+  --color-pulse-ink: var(--pulse-ink);
+  --color-pulse-soft: var(--pulse-soft);
   --color-deep: var(--deep);
   --color-deep-ink: var(--deep-ink);
   --color-deep-muted: var(--deep-muted);
@@ -135,8 +178,12 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: #f8fafc;
+    background: #ff3d8e;
+    color: #011f29;
+  }
+  .tone-pulse ::selection {
+    background: #011f29;
+    color: #f1fafb;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -166,7 +213,7 @@
   }
 
   .dot-grid {
-    background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
     background-size: 18px 18px;
   }
 }
@@ -328,7 +375,7 @@ body::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 40%, var(--accent) 48%, var(--mint) 52%, transparent 60%);
+  background: linear-gradient(90deg, transparent 40%, var(--accent) 48%, var(--ok) 52%, transparent 60%);
   transform: translateX(-100%);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -475,17 +522,4 @@ body::after {
 [data-magnetic] {
   transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Velo sobre el núcleo 3D en secciones con mucho texto a todo el ancho (legibilidad).
-   Queda debajo del contenido y de la aurora de la sección; los bordes se desvanecen para no marcar un corte. */
-.core-fog::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -20;
-  pointer-events: none;
-  background: var(--bg);
-  opacity: 0.88;
-  mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
 }

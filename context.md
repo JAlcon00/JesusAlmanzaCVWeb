@@ -6,7 +6,7 @@ Complemento de `agent.md`. Aquí vive el "qué" (contenido, estructura, decision
 
 Web personal de Jesús Almanza que presente su perfil profesional como una propuesta de valor, no como un CV pegado. Público principal: reclutadores técnicos, líderes de datos/TI y dirección de empresas financieras en México. La pregunta que responde en 10 segundos: "¿qué construye y por qué confiar en él?".
 
-Fuente de verdad del contenido: `public/cv/Jesus-Almanza-CV.pdf` (página 1 en inglés, página 2 en español). Paleta de referencia: `docs/brand/palette.jpeg`. La web es bilingüe: inglés en `/` (idioma por defecto desde el 2026-09-28) y español en `/es/`. Todo el texto vive en `src/i18n/es.ts` y `src/i18n/en.ts`, ambos tipados con `SiteContent` (`src/i18n/types.ts`); si a un idioma le falta un campo, el build falla.
+Fuente de verdad del contenido: `public/cv/Jesus-Almanza-CV.pdf` (página 1 en inglés, página 2 en español). Paleta vigente: `agent.md` §3 (`docs/brand/palette.jpeg` es la anterior, solo histórica). La web es bilingüe: inglés en `/` (idioma por defecto desde el 2026-09-28) y español en `/es/`. Todo el texto vive en `src/i18n/es.ts` y `src/i18n/en.ts`, ambos tipados con `SiteContent` (`src/i18n/types.ts`); si a un idioma le falta un campo, el build falla.
 
 ## 2. Posicionamiento
 
@@ -95,6 +95,8 @@ public/
 - 2026-09-28: Ajustes tras revisión en producción: el tile de MatchCount ahora sigue el tema (claro: superficie índigo suave y texto navy; oscuro: navy con aurora y scanlines) mediante tokens `--mc-*` en `Projects.astro`. Stack: entre 640 y 1023 px la cuadrícula es 3 + 2 grupos (6 columnas) para no dejar un grupo huérfano; en móvil cada lista va a 2 columnas. Velo `.core-fog` detrás del Stack para que las partículas del núcleo 3D no compitan con el texto.
 - 2026-09-28: El núcleo 3D brilla en ambos temas: capa de halo (mismas partículas, 3.4× más grandes y difusas, detrás de los puntos). Oscuro: mezcla aditiva (resplandor). Claro: mezcla normal (aura de color). Pulso lento de intensidad (~5 s), desactivado con reduced-motion.
 - 2026-09-28: Revelado por scroll con CSS scroll-driven animations (sin JS); las islas React quedan solo para piezas que el usuario manipula o que narran el flujo de datos.
+- 2026-12-28: Núcleo de datos 3D RETIRADO por petición del dueño (se borraron `DataCore.astro`, `src/lib/dataCore.ts`, `.core-fog`, `--z-scene` y la dependencia `three`; el panel de Contacto vuelve a ser opaco). Deja sin efecto las entradas anteriores sobre el núcleo 3D. El dueño definirá después qué animación lo reemplaza; no agregar otra sin su aprobación.
+- 2026-12-28: Paleta nueva del dueño, 60/30/10 (agent.md §3): Silk (claro) o Abyss (oscuro) como fondo, Nebula en bloques completos y Pulse como contraste. Motivo: la anterior eran los colores por defecto de Tailwind y se leía como plantilla. Sustituye a las entradas anteriores sobre índigo, menta, navy y auroras. La aurora queda solo en el hero en modo oscuro; se quitó la `DataRule` bajo Perfil porque el cambio de color ya separa las secciones.
 
 ## 7.1 Entorno: el proyecto vive en el Escritorio sincronizado con iCloud
 

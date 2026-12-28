@@ -1,7 +1,7 @@
 {
   "name": "jesus-almanza-cv-web",
   "version": "1.0.0",
-  "description": "Bilingual portfolio of Jesús Almanza, software and data engineer. Astro, Tailwind CSS v4, React islands and Three.js.",
+  "description": "Bilingual portfolio of Jesús Almanza, software and data engineer. Astro, Tailwind CSS v4 and React islands.",
   "author": "Jesús Almanza (https://github.com/JAlcon00)",
   "license": "UNLICENSED",
   "private": true,
@@ -38,14 +38,12 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "simple-icons": "^16.33.0",
-    "tailwindcss": "^4.3.3",
-    "three": "^0.186.1"
+    "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.186.0",
     "prettier": "^3.9.9",
     "prettier-plugin-astro": "^1.1.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
