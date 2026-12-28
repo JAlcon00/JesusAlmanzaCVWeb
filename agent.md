@@ -77,6 +77,7 @@ Reglas: los bloques `.tone-*` redefinen los tokens de todo su contenido y se ven
 - El reemplazo del núcleo 3D son las cinco animaciones de scroll que definió el dueño (§6.2); no agregar otra sin su aprobación.
 - Las animaciones de scroll son CSS (`animation-timeline`), dentro de `prefers-reduced-motion: no-preference` y `@supports`. Sin soporte, la sección se lee completa y estática.
 - No volver a activar Lightning CSS en `astro.config.mjs`: funde `animation` con `animation-timeline` y apaga estas animaciones solo en el build. Probar siempre con `npm run build && npm run preview`, no con `dev`.
+- `esbuild` es dependencia directa porque minifica ese CSS (`cssMinify: 'esbuild'`) y Astro dejó de instalarlo desde la 7.5. No quitarlo mientras exista esa opción.
 
 ## 6.2 Animaciones vigentes
 
