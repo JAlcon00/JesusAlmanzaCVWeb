@@ -37,16 +37,16 @@ La demo "Umbral de confianza" y la simulación del pipeline usan cuentas de mues
 
 ## 4. Arquitectura de la página (una sola ruta `/`)
 
-| # | Sección | id | Familia de layout | Isla React | Eyebrow |
-|---|---|---|---|---|---|
-| 0 | Nav fija tipo pill | - | Barra flotante | No (script vanilla del toggle) | - |
-| 1 | Hero | `inicio` | Titular a la izquierda + CTA abajo a la derecha + diagrama vivo a ancho completo | `PipelineLive` (`client:load`) | Sí |
-| 2 | Perfil | `perfil` | Retrato + declaración editorial + fila de cifras | No (cifras estáticas con `.reveal`, mejor LCP/CLS que un contador) | No |
-| 3 | Proyectos | `proyectos` | Bento asimétrico de 3 celdas | `ConfidenceRouter` (`client:visible`) | No |
-| 4 | Experiencia | `experiencia` | Línea de tiempo con columna izquierda sticky | No | Sí |
-| 5 | Stack | `stack` | Marquee único de logos + índice de 5 columnas | No | No |
-| 6 | Formación | `formacion` | Split asimétrico 7/5 | No | No |
-| 7 | Contacto | `contacto` | Manifiesto de ancho completo | `CopyEmail` (`client:visible`) | Sí |
+| # | Sección | id | Familia de layout | Isla React |
+|---|---|---|---|---|
+| 0 | Nav | - | Barra fija de borde a borde, color de fondo | No (script vanilla del tema) |
+| 1 | Hero | `inicio` | Titular + CTA + cintas de MatchCount a sangre (`HeroFlow.astro`, SVG en build) | No |
+| 2 | Perfil | `perfil` | Bloque Nebula: texto y cuatro cifras a la izquierda, retrato de pie a la derecha | No |
+| 3 | Proyectos | `proyectos` | MatchCount abierto + demo del umbral + DashBI en bloque Nebula a sangre | `ConfidenceRouter` (`client:visible`) |
+| 4 | Experiencia | `experiencia` | Franja de tiempo a escala + detalle de cada puesto | No |
+| 5 | Stack | `stack` | Bloque Nebula: índice tipográfico grande con logos | No |
+| 6 | Formación | `formacion` | Título + foto, y tres columnas de datos | No |
+| 7 | Contacto y pie | `contacto` | Bloque Pulse a sangre hasta el final de la página | `CopyEmail` (`client:visible`) |
 
 ## 5. Estructura de archivos
 
@@ -64,7 +64,7 @@ src/
   pages/index.astro  ruta / (en, por defecto) · pages/es/index.astro ruta /es/ (es)
   layouts/Base.astro head, SEO, JSON-LD Person, script de tema
   pages/index.astro  composición de secciones
-  styles/global.css  tokens de color, tipografía, z-index, utilidades .reveal/.marquee
+  styles/global.css  tokens de color, escala tipográfica, botones, z-index
 public/
   cv/Jesus-Almanza-CV.pdf  descarga del CV
 ```
@@ -97,6 +97,7 @@ public/
 - 2026-09-28: Revelado por scroll con CSS scroll-driven animations (sin JS); las islas React quedan solo para piezas que el usuario manipula o que narran el flujo de datos.
 - 2026-12-28: Núcleo de datos 3D RETIRADO por petición del dueño (se borraron `DataCore.astro`, `src/lib/dataCore.ts`, `.core-fog`, `--z-scene` y la dependencia `three`; el panel de Contacto vuelve a ser opaco). Deja sin efecto las entradas anteriores sobre el núcleo 3D. El dueño definirá después qué animación lo reemplaza; no agregar otra sin su aprobación.
 - 2026-12-28: Paleta nueva del dueño, 60/30/10 (agent.md §3): Silk (claro) o Abyss (oscuro) como fondo, Nebula en bloques completos y Pulse como contraste. Motivo: la anterior eran los colores por defecto de Tailwind y se leía como plantilla. Sustituye a las entradas anteriores sobre índigo, menta, navy y auroras. La aurora queda solo en el hero en modo oscuro; se quitó la `DataRule` bajo Perfil porque el cambio de color ya separa las secciones.
+- 2026-12-28: Rediseño de todos los componentes por petición del dueño ("quedó muy feo todo"). Motivo: con la paleta nueva seguía la estructura de plantilla (tarjetas iguales, chips, íconos en círculo, corchetes, retícula, monoespaciada). Se adopta la cinta como motivo: cada banda es un dato real. La simulación `PipelineLive` se sustituye por `HeroFlow.astro` (sin JS). Se quitan la matriz de puntos de MatchCount (repetía la cifra 4,762 de Perfil) y el marquee (repetía la lista del Stack). Reglas en agent.md §4 y §6.2; deja sin efecto las entradas anteriores sobre texturas, storytelling, wordmark de terminal y marquee.
 
 ## 7.1 Entorno: el proyecto vive en el Escritorio sincronizado con iCloud
 

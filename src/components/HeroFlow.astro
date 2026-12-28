@@ -1,0 +1,207 @@
+---
+import { fill, getContent, THRESHOLD_DEFAULT } from '../i18n';
+
+/*
+ * Flujo de MatchCount como cintas: cada cinta es una cuenta de muestra que sale del ERP.
+ * Las que superan el umbral siguen de largo; las dudosas se desvían en Pulse a revisión humana,
+ * salen en Nebula y todas desembocan en el bloque de Perfil. SVG calculado en build, sin JS.
+ * Dos composiciones: horizontal (>= 1024px, a escala) y vertical (px fijos, anclada a la derecha).
+ */
+const c = getContent(Astro.currentLocale);
+const { flow } = c;
+const threshold = fill(flow.threshold, { t: THRESHOLD_DEFAULT.toFixed(2) });
+const byConfidence = [...c.samples].sort((a, b) => b.confidence - a.confidence);
+const isAuto = (confidence: number) => confidence >= THRESHOLD_DEFAULT;
+
+// ---- Horizontal: lienzo 1440 x 540 ----
+const W = 1440;
+const H = 540;
+const T = 35;
+const PITCH = 37;
+const TOP = 78;
+const GATE = 640;
+const LANE = 880;
+const CHECK = 1010;
+const DROP = 104;
+const autoCount = byConfidence.filter((s) => isAuto(s.confidence)).length;
+const wide = byConfidence.map((s, i) => {
+  const y = TOP + PITCH * i;
+  const auto = isAuto(s.confidence);
+  // Las curvas anidadas comparten centro: la primera cinta de cada grupo es la exterior
+  const last = auto ? autoCount - 1 : byConfidence.length - 1;
+  const r = (auto ? 64 : 34) + PITCH * (last - i);
+  const cx = auto ? 1172 : 1042;
+  if (auto)
+    return {
+      ...s,
+      auto,
+      y,
+      detour: undefined,
+      exit: undefined,
+      main: `M-2 ${y}H${cx}A${r} ${r} 0 0 1 ${cx + r} ${y + r}V${H + 2}`,
+    };
+  const [t, b, m, y2] = [y - T / 2, y + T / 2, (GATE + LANE) / 2, y + DROP];
+  return {
+    ...s,
+    auto,
+    y,
+    main: `M-2 ${y}H${GATE}`,
+    detour: `M${GATE} ${t}C${m} ${t} ${m} ${t + DROP} ${LANE} ${t + DROP}H${CHECK}V${b + DROP}H${LANE}C${m} ${b + DROP} ${m} ${b} ${GATE} ${b}Z`,
+    exit: `M${CHECK} ${y2}H${cx}A${r} ${r} 0 0 1 ${cx + r} ${y2 + r}V${H + 2}`,
+  };
+});
+const pctX = (x: number) => `${((x / W) * 100).toFixed(2)}%`;
+const pctY = (y: number) => `${((y / H) * 100).toFixed(2)}%`;
+const reviewTop = TOP + PITCH * autoCount + DROP - T / 2;
+
+// ---- Vertical: seis cintas, 390 px de ancho anclados al borde derecho ----
+const MT = 28;
+const MP = 30;
+const MGAP = 40;
+const MH = 400;
+const MW = 390;
+const MCHECK = 318;
+const picked = [
+  ...byConfidence.slice(0, 3),
+  ...byConfidence.filter((s) => !isAuto(s.confidence)).filter((_, i) => i !== 2),
+];
+const tall = picked.map((s, i) => {
+  const auto = isAuto(s.confidence);
+  const y = 16 + MP * i + (auto ? 0 : MGAP);
+  const x = MW - 26 - MP * i;
+  const r = 20 + MP * (5 - i);
+  const turn = `M-1200 ${y}H${x - r}A${r} ${r} 0 0 1 ${x} ${y + r}`;
+  return { ...s, auto, y, x, turn };
+});
+const gateY = 16 + MP * 2.5 + MGAP / 2;
+---
+
+<div class="flow relative mt-10 lg:mt-6" role="img" aria-label={flow.ariaLabel}>
+  <div class="hidden lg:block" style={`aspect-ratio: ${W} / ${H}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} class="ribbons absolute inset-0 size-full" fill="none" stroke-width={T}>
+      {wide.map((s) => (
+        <>
+          <path d={s.main} class="stroke-ok" />
+          {s.exit && <path d={s.exit} class="stroke-ok" />}
+          {s.detour && <path d={s.detour} class="fill-pulse" />}
+        </>
+      ))}
+      <path d={`M${GATE} ${TOP - 34}V${TOP + PITCH * 7 + 34}`} class="stroke-ink" stroke-width="4"></path>
+      <path d={`M${CHECK} ${reviewTop - 16}V${reviewTop + PITCH * 4 + 14}`} class="stroke-ink" stroke-width="4"></path>
+    </svg>
+
+    <div class="flow-row text-muted" style={`top: ${pctY(TOP - 38)}`}>
+      <span>{flow.source}</span>
+      <span>{flow.target}</span>
+      <span>{flow.confidence}</span>
+    </div>
+    {wide.map((s) => (
+      <div class="flow-row font-medium text-[#011f29]" style={`top: ${pctY(s.y)}`}>
+        <span>{s.source}</span>
+        <span>{s.target}</span>
+        <span>{s.confidence.toFixed(2)}</span>
+      </div>
+    ))}
+    <p class="flow-note font-semibold" style={`top: ${pctY(TOP - 38)}; left: ${pctX(GATE + 16)}`}>
+      {threshold}
+    </p>
+    <p class="flow-note font-medium text-[#011f29]" style={`top: ${pctY(TOP)}; left: ${pctX(LANE)}`}>
+      {flow.approved}
+    </p>
+    <p class="flow-note text-right" style={`top: ${pctY(reviewTop + PITCH * 4 + 32)}; right: ${pctX(W - CHECK)}`}>
+      <strong>{flow.review[0]}</strong>
+      <br />
+      <span class="text-muted">{flow.review[1]}</span>
+    </p>
+    <p class="flow-caption text-muted">{flow.caption}</p>
+  </div>
+
+  <div class="relative overflow-x-clip lg:hidden" style={`height: ${MH}px`}>
+    <svg
+      viewBox={`0 0 ${MW} ${MH}`}
+      width={MW}
+      height={MH}
+      class="absolute top-0 right-0 max-w-none overflow-visible"
+      fill="none"
+      stroke-width={MT}
+    >
+      {tall.map((s) => (
+        <>
+          <path d={`M${s.x} ${MCHECK - 1}V${MH + 2}`} class="stroke-ok" />
+          <path d={`${s.turn}V${MCHECK}`} class={s.auto ? 'stroke-ok' : 'stroke-pulse'} />
+        </>
+      ))}
+      <path d={`M-1200 ${gateY}H${tall[3].x - 40}`} class="stroke-ink" stroke-width="2"></path>
+      <path d={`M${tall[5].x - 22} ${MCHECK}H${tall[3].x + 15}`} class="stroke-ink" stroke-width="4"></path>
+    </svg>
+    {tall.map((s) => (
+      <p class="tall-row font-medium text-[#011f29]" style={`top: ${s.y}px`}>
+        {s.source} <span class="ml-1.5 tabular-nums">{s.confidence.toFixed(2)}</span>
+      </p>
+    ))}
+    <p class="tall-row left-0! bg-bg pr-2 pl-5 font-semibold md:pl-8" style={`top: ${gateY}px`}>
+      {threshold}
+    </p>
+    <p class="tall-row max-w-[9.5rem] whitespace-normal!" style={`top: ${MCHECK}px`}>
+      <strong>{flow.review[0]}</strong>
+      <br />
+      <span class="text-muted">{flow.review[1]}</span>
+    </p>
+  </div>
+</div>
+
+<style>
+  .flow-row,
+  .flow-note,
+  .tall-row {
+    position: absolute;
+    translate: 0 -50%;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .flow-row,
+  .flow-caption {
+    left: max(2rem, calc(50% - 608px));
+  }
+  .flow-row {
+    right: 57.2%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) 4.5rem;
+    gap: 0.75rem;
+  }
+  @media (max-width: 1199px) {
+    .flow-row {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) 4.25rem;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+    }
+  }
+  .flow-row > :last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .flow-caption {
+    position: absolute;
+    bottom: 1.75rem;
+    max-width: 30ch;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .tall-row {
+    left: 1.25rem;
+    font-size: 0.8125rem;
+  }
+  @media (min-width: 768px) {
+    .tall-row {
+      left: 2rem;
+      font-size: 0.9375rem;
+    }
+  }
+  /* Única animación de la portada: las cintas avanzan una vez, del ERP al data warehouse */
+  @media (prefers-reduced-motion: no-preference) {
+    .ribbons {
+      animation: ribbon-in 1.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+  }
+</style>

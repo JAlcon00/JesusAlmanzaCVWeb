@@ -5,7 +5,6 @@ import type { SiteContent, StackGroup } from './types';
 export const stackGroupsEs: StackGroup[] = [
   {
     label: 'Programación',
-    icon: 'code',
     items: [
       { name: 'Python', logo: 'siPython' },
       { name: 'TypeScript', logo: 'siTypescript' },
@@ -17,7 +16,6 @@ export const stackGroupsEs: StackGroup[] = [
   },
   {
     label: 'IA y datos',
-    icon: 'brain',
     items: [
       { name: 'Agentes de IA', fallback: 'brain' },
       { name: 'Gemini API', logo: 'siGooglegemini' },
@@ -29,7 +27,6 @@ export const stackGroupsEs: StackGroup[] = [
   },
   {
     label: 'Bases de datos',
-    icon: 'database',
     items: [
       { name: 'PostgreSQL', logo: 'siPostgresql' },
       { name: 'SQL Server', fallback: 'database' },
@@ -40,7 +37,6 @@ export const stackGroupsEs: StackGroup[] = [
   },
   {
     label: 'Frameworks',
-    icon: 'stack',
     items: [
       { name: 'Django', logo: 'siDjango' },
       { name: 'React', logo: 'siReact' },
@@ -51,7 +47,6 @@ export const stackGroupsEs: StackGroup[] = [
   },
   {
     label: 'Nube y DevOps',
-    icon: 'cloud',
     items: [
       { name: 'Google Cloud', logo: 'siGooglecloud' },
       { name: 'AWS', fallback: 'cloud' },
@@ -93,13 +88,10 @@ export const es: SiteContent = {
     cta: { contact: 'Escríbeme', projects: 'Ver proyectos', cv: 'Descargar CV' },
     newTab: '(abre en una pestaña nueva)',
     backToTop: 'Volver arriba',
-    monogram: 'Monograma de',
     profileHeading: 'Perfil profesional',
     techOf: (name) => `Tecnologías de ${name}`,
-    technologies: 'Tecnologías',
   },
   hero: {
-    eyebrow: 'Jesús Almanza · Software & Data Engineer',
     lead: 'Transformo datos contables en',
     accent: 'decisiones confiables.',
     sub: 'Soy ingeniero de software y datos: diseño agentes de IA, data warehouses y plataformas de BI para el sector financiero.',
@@ -131,28 +123,19 @@ export const es: SiteContent = {
         'Un agente de IA con Google Gemini que traduce las cuentas de CONTPAQi al catálogo homologado del grupo, sin renunciar a la supervisión humana.',
       highlights: [
         {
-          icon: 'flow',
           text: 'Homologa las cuentas del ERP CONTPAQi (SQL Server) con el catálogo del grupo y las carga en un data warehouse PostgreSQL en Google Cloud SQL.',
         },
         {
-          icon: 'review',
           text: 'Clasifica por nivel de confianza: los casos dudosos se turnan a revisión humana y los registros revertidos se deshacen con un rollback controlado.',
         },
         {
-          icon: 'model',
           text: 'Se apoya en un modelo de datos con migraciones SQL versionadas, vistas de Estado de Resultados, una taxonomía contable con flujo de aprobación y una vista de frescura de datos.',
         },
         {
-          icon: 'lock',
           text: 'Protege el acceso con roles de mínimo privilegio y contratos de datos de solo lectura para los consumidores de BI.',
         },
       ],
       tech: ['Google Gemini', 'Python', 'CONTPAQi', 'SQL Server', 'PostgreSQL', 'Cloud SQL'],
-      stat: {
-        value: 4762,
-        label: 'registros contables consolidados en el data warehouse, de dos empresas del grupo',
-        legend: 'Cada punto representa unos 10 registros',
-      },
     },
     dashbi: {
       name: 'DashBI',
@@ -162,11 +145,9 @@ export const es: SiteContent = {
         'El backend del tablero financiero del grupo: estados de resultados por empresa y consolidados, listos para analizar y decidir.',
       highlights: [
         {
-          icon: 'api',
           text: 'API REST de solo lectura con lógica de ejercicio fiscal, periodos cerrados, comparativos multianuales y seguimiento de metas.',
         },
         {
-          icon: 'shield',
           text: 'Gobernanza de datos aplicada mediante consultas parametrizadas de un solo SELECT, respaldadas por pruebas automatizadas y verificación de privilegios en el data warehouse.',
         },
       ],
@@ -179,7 +160,6 @@ export const es: SiteContent = {
     },
   },
   experience: {
-    eyebrow: 'Experiencia',
     heading: 'Dirijo el área de TI sin dejar de programar.',
     roles: [
       {
@@ -188,6 +168,7 @@ export const es: SiteContent = {
         title: 'Encargado de TI',
         titleAlt: 'IT Manager',
         period: 'ene. 2024 - actualidad',
+        from: [2024, 1],
         current: true,
         scene: 'olson-office',
         sceneAlt: 'Oficina corporativa de finanzas al anochecer, con vista a la ciudad',
@@ -195,18 +176,15 @@ export const es: SiteContent = {
           'Tengo a mi cargo la tecnología de todo el grupo, incluida Alend SOFOM: infraestructura de datos, desarrollo de software interno y soporte tecnológico a usuarios.',
         items: [
           {
-            icon: 'data',
             text: 'Construí MatchCount y desarrollo el backend de DashBI: la cadena que lleva la contabilidad del ERP hasta los reportes de la dirección.',
           },
           {
-            icon: 'mentor',
             text: 'Superviso y oriento a una practicante de TI: le asigno tareas técnicas y reviso sus entregables.',
           },
           {
-            icon: 'network',
             text: 'Administro la infraestructura de red, la seguridad de la información y el soporte a usuarios, incluido un programa de mantenimiento preventivo para los equipos de cómputo del personal.',
           },
-          { icon: 'automation', text: 'Desarrollé herramientas internas que automatizan la captura manual de datos.' },
+          { text: 'Desarrollé herramientas internas que automatizan la captura manual de datos.' },
         ],
       },
       {
@@ -215,6 +193,8 @@ export const es: SiteContent = {
         title: 'Practicante de TI',
         titleAlt: 'IT Trainee',
         period: 'jun. 2022 - ene. 2023',
+        from: [2022, 6],
+        to: [2023, 1],
         current: false,
         scene: 'plastic-omnium-plant',
         sceneAlt: 'Línea de ensamblaje automotriz con brazos robóticos',
@@ -222,15 +202,12 @@ export const es: SiteContent = {
           'Participé en la operación tecnológica de una planta de manufactura, del software industrial al mantenimiento de equipos.',
         items: [
           {
-            icon: 'factory',
             text: 'Desarrollé aplicaciones de software industrial para optimizar la operación de la planta.',
           },
           {
-            icon: 'team',
             text: 'Lideré a un equipo de técnicos en la implementación de nuevos procesos tecnológicos.',
           },
           {
-            icon: 'wrench',
             text: 'Realicé el mantenimiento preventivo y correctivo de equipos de cómputo y sistemas industriales.',
           },
         ],
@@ -263,7 +240,6 @@ export const es: SiteContent = {
     ],
   },
   contact: {
-    eyebrow: 'Contacto',
     headline: '¿Tus datos financieros necesitan un pipeline confiable?',
     body: 'Conversemos sobre tu ERP, tu data warehouse o tus tableros de BI. Atiendo en español e inglés.',
   },
@@ -271,36 +247,26 @@ export const es: SiteContent = {
     subject: 'Contacto desde tu sitio web',
     body: 'Hola, Jesús:\n\n',
   },
+  flow: {
+    ariaLabel:
+      'Diagrama del flujo de MatchCount: las cuentas del ERP CONTPAQi pasan por un agente de IA con Gemini, un umbral de confianza con revisión humana para casos dudosos, un data warehouse en PostgreSQL y el tablero DashBI.',
+    caption: 'Simulación del flujo de MatchCount con cuentas de muestra',
+    source: 'Cuenta en CONTPAQi',
+    target: 'Propuesta de Gemini',
+    confidence: 'Confianza',
+    threshold: 'Umbral de confianza: {t}',
+    approved: 'Aprobación automática',
+    review: ['Revisión humana', 'Valida los casos dudosos'],
+    warehouse: ['Data Warehouse', 'PostgreSQL en Cloud SQL'],
+  },
   islands: {
-    pipeline: {
-      ariaLabel:
-        'Diagrama del flujo de MatchCount: las cuentas del ERP CONTPAQi pasan por un agente de IA con Gemini, un umbral de confianza con revisión humana para casos dudosos, un data warehouse en PostgreSQL y el tablero DashBI.',
-      title: 'Simulación del flujo de MatchCount',
-      titleSuffix: 'con cuentas de muestra',
-      pause: 'Pausar simulación',
-      resume: 'Reanudar simulación',
-      stages: {
-        erp: ['CONTPAQi', 'ERP en SQL Server'],
-        agent: ['Agente Gemini', 'Propone la cuenta homologada'],
-        gate: ['Umbral de confianza', 'Mínimo {t} para aprobación automática'],
-        review: ['Revisión humana', 'Valida los casos dudosos'],
-        dw: ['Data Warehouse', 'PostgreSQL en Cloud SQL'],
-        bi: ['DashBI', 'Estado de Resultados'],
-      },
-      confidence: 'Confianza',
-      autoApproved: 'Aprobación automática',
-      needsReview: 'Requiere revisión',
-      approved: 'Aprobada por contabilidad',
-      stored: 'Registrada en el DW',
-      ready: 'Disponible para reportes',
-    },
     router: {
       label: 'Umbral de confianza',
       automatic: 'automáticas',
       inReview: 'en revisión humana',
       listLabel: 'Cuentas de muestra ordenadas por confianza',
-      srAutomatic: ', automática',
-      srReview: ', en revisión humana',
+      automaticOne: 'automática',
+      inReviewOne: 'en revisión',
       valueText: '{value}: {auto} cuentas automáticas y {review} en revisión humana',
     },
     copyEmail: {
