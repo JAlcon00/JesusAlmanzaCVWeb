@@ -7,13 +7,15 @@ const { metrics, profile } = c;
 const locale = c.locale === 'es' ? 'es-MX' : 'en-US';
 ---
 
-<section id={c.ids.profile} aria-labelledby="perfil-title" class="tone-nebula -mt-px">
+<section id={c.ids.profile} aria-labelledby="perfil-title" class="profile tone-nebula -mt-px overflow-y-clip">
   <div class="container-page grid grid-cols-1 gap-x-16 lg:grid-cols-12">
     <div class="pt-16 lg:col-span-7 lg:py-24">
       <h2 id="perfil-title" class="sr-only">
         {c.ui.profileHeading}
       </h2>
-      <p class="t-title">{profile.lead}</p>
+      <p data-lines class="t-title">
+        {profile.lead}
+      </p>
       <p class="t-lead mt-7 max-w-[56ch] font-medium">{profile.body}</p>
       <p class="t-body mt-5 max-w-[62ch]">{profile.detail}</p>
 
@@ -31,8 +33,29 @@ const locale = c.locale === 'es' ? 'es-MX' : 'en-US';
       </dl>
     </div>
 
-    <div class="mx-auto mt-14 w-full max-w-[360px] self-end lg:col-span-5 lg:mt-24 lg:max-w-[490px]">
+    <div class="portrait mx-auto mt-14 w-full max-w-[360px] self-end lg:col-span-5 lg:mt-24 lg:max-w-[490px]">
       <Portrait />
     </div>
   </div>
 </section>
+
+<style>
+  /* Parallax: el retrato se levanta desde el borde inferior del bloque, más lento que el texto */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .profile {
+        view-timeline: --profile;
+      }
+      .portrait {
+        animation: portrait-rise linear both;
+        animation-timeline: --profile;
+        animation-range: entry 20% contain 60%;
+      }
+    }
+  }
+  @keyframes portrait-rise {
+    from {
+      transform: translateY(32%);
+    }
+  }
+</style>

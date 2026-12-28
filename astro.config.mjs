@@ -20,6 +20,9 @@ export default defineConfig({
   ],
   devToolbar: { enabled: false },
   vite: {
-    plugins: [tailwindcss()],
+    // Lightning CSS (minificador de Vite y de Tailwind) funde `animation` y `animation-timeline` en una sola
+    // declaración que ningún navegador acepta, y apaga en producción toda animación ligada al scroll.
+    plugins: [tailwindcss({ optimize: false })],
+    build: { cssMinify: 'esbuild' },
   },
 });

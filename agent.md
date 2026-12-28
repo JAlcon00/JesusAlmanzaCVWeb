@@ -6,7 +6,7 @@ Este archivo es contrato. Cualquier agente (Claude u otro) que edite este proyec
 
 > Portafolio de ingeniero de software y datos para reclutadores y líderes técnicos del sector financiero, con lenguaje técnico-editorial sobrio y una pieza "viva" que demuestra el trabajo real (pipeline de MatchCount). Astro + Tailwind v4 + islas React con Motion.
 
-Dials: `DESIGN_VARIANCE 8` · `MOTION_INTENSITY 3` · `VISUAL_DENSITY 5` (rediseño de componentes 2026-12-28: se retiró la capa cyber y de scroll-storytelling).
+Dials: `DESIGN_VARIANCE 8` · `MOTION_INTENSITY 6` · `VISUAL_DENSITY 5` (rediseño de componentes 2026-12-28: se retiró la capa cyber; el mismo día el dueño pidió las cinco animaciones de scroll de §6.2).
 
 ## 2. Stack fijo
 
@@ -72,9 +72,11 @@ Reglas: los bloques `.tone-*` redefinen los tokens de todo su contenido y se ven
 - Toda animación responde "¿qué comunica?" (jerarquía, narrativa, feedback, cambio de estado). Si no, se quita.
 - Solo `transform`, `opacity` y `clip-path` (revelado de cintas). Springs `stiffness 100, damping 20` o easing `[0.16, 1, 0.3, 1]`.
 - `prefers-reduced-motion`: obligatorio. Islas usan `useReducedMotion()`; CSS usa `@media (prefers-reduced-motion: no-preference)`.
-- Sin revelados genéricos (aparecer y subir) por sección ni efectos hover en contenido que no se opera.
+- El revelado línea por línea es solo para titulares y la frase de Perfil (`data-lines`), nunca para párrafos ni efectos hover en contenido que no se opera.
 - Prohibido `window.addEventListener('scroll')` y `useState` para valores continuos.
-- La animación que reemplace al núcleo 3D la define el dueño; no agregar otra sin su aprobación.
+- El reemplazo del núcleo 3D son las cinco animaciones de scroll que definió el dueño (§6.2); no agregar otra sin su aprobación.
+- Las animaciones de scroll son CSS (`animation-timeline`), dentro de `prefers-reduced-motion: no-preference` y `@supports`. Sin soporte, la sección se lee completa y estática.
+- No volver a activar Lightning CSS en `astro.config.mjs`: funde `animation` con `animation-timeline` y apaga estas animaciones solo en el build. Probar siempre con `npm run build && npm run preview`, no con `dev`.
 
 ## 6.2 Animaciones vigentes
 
@@ -82,11 +84,16 @@ Reglas: los bloques `.tone-*` redefinen los tokens de todo su contenido y se ven
 |---|---|---|
 | Cintas de la portada | `.ribbons` en `HeroFlow.astro` (`ribbon-in`, una vez al cargar, solo escritorio) | Cuenta el recorrido del ERP al data warehouse |
 | Franja de Experiencia | `.band` (`ribbon-in` con `animation-timeline: view()`) | Dibuja la duración de cada puesto |
+| Parallax | `.layer-near` y `.layer-mid` en `Hero.astro`, `.portrait` en `Profile.astro`, `.drift` en `SceneImage.astro` | Profundidad: el titular va cerca, las cintas al fondo |
+| Reveal | `data-lines` + `src/scripts/lines.ts` + `.line` en `global.css` | Marca el inicio de cada capítulo, línea por línea |
+| Pinned | `.pinned` y `.steps` en `Projects.astro` (sticky, desde 1024px) | El producto sigue a la vista mientras pasan sus cuatro decisiones |
+| Expand | `.expand` en `Experience.astro` | Entra al lugar de trabajo actual |
+| Scroll horizontal | `.runway` y `.track` en `Stack.astro` | Recorre el stack grupo por grupo |
 | Demo del umbral | `ConfidenceRouter.tsx`, cambio de color de barra | Respuesta al control |
 | Progreso de lectura | `.nav-progress` | Orientación |
 | Sección activa en la nav | IntersectionObserver en `Nav.astro` | Orientación |
 
-Retirado el 2026-12-28 (no reintroducir): grano, piso de retícula, aurora, corchetes HUD, scanlines, borde iluminado, regla de datos, eyebrow que se decodifica, cursor de terminal, titulares palabra por palabra, cifras que cuentan, parallax, botones magnéticos y marquee.
+Retirado el 2026-12-28 (no reintroducir): grano, piso de retícula, aurora, corchetes HUD, scanlines, borde iluminado, regla de datos, eyebrow que se decodifica, cursor de terminal, titulares palabra por palabra, cifras que cuentan, parallax con el puntero, botones magnéticos y marquee.
 
 Retrato: sin marco ni elementos detrás (rechazado por el dueño: recuadro, nombre gigante y anillo). Va de pie sobre el borde inferior del bloque Nebula.
 

@@ -8,13 +8,14 @@ const { matchcount: mc, dashbi: db, router } = c.projects;
 
 <section id={c.ids.projects} aria-labelledby="proyectos-title" class="pt-24 md:pt-32">
   <div class="container-page">
-    <h2 id="proyectos-title" class="t-section max-w-[18ch]">
+    <h2 id="proyectos-title" data-lines class="t-section max-w-[18ch]">
       {c.projects.heading}
     </h2>
 
-    <article aria-labelledby="mc-title" class="mt-16 md:mt-24">
-      <div class="grid grid-cols-1 gap-x-16 gap-y-6 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-6">
+    <!-- Pinned: el producto queda fijo a la izquierda mientras pasan sus cuatro decisiones -->
+    <article aria-labelledby="mc-title" class="mt-16 grid grid-cols-1 gap-x-16 gap-y-12 md:mt-24 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <div class="pinned">
           <h3 id="mc-title" class="t-product">
             {mc.name}
           </h3>
@@ -23,18 +24,17 @@ const { matchcount: mc, dashbi: db, router } = c.projects;
             <br />
             {mc.role}
           </p>
+          <p class="t-lead mt-8">{mc.pitch}</p>
+          <ul class="mt-8 flex flex-wrap gap-x-7 gap-y-1 font-semibold" aria-label={c.ui.techOf(mc.name)}>
+            {mc.tech.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
         </div>
-        <p class="t-lead lg:col-span-6">{mc.pitch}</p>
       </div>
-
-      <ul class="mt-12 grid grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-2">
+      <ul class="steps lg:col-span-7">
         {mc.highlights.map((h) => (
-          <li class="t-body max-w-[60ch] text-muted">{h.text}</li>
-        ))}
-      </ul>
-      <ul class="mt-10 flex flex-wrap gap-x-7 gap-y-1 font-semibold" aria-label={c.ui.techOf(mc.name)}>
-        {mc.tech.map((t) => (
-          <li>{t}</li>
+          <li>{h.text}</li>
         ))}
       </ul>
     </article>
@@ -81,3 +81,26 @@ const { matchcount: mc, dashbi: db, router } = c.projects;
     </div>
   </article>
 </section>
+
+<style>
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    font-size: clamp(1.25rem, 2.3vw, 2rem);
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+  @media (min-width: 1024px) and (min-height: 600px) {
+    .pinned {
+      position: sticky;
+      top: 9rem;
+    }
+    .steps {
+      gap: 34vh;
+      padding-bottom: 22vh;
+    }
+  }
+</style>

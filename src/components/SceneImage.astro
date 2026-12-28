@@ -11,16 +11,35 @@ interface Props {
   alt: string;
   aspect?: string;
   sizes?: string;
+  /** Ocupa el alto de su contenedor en vez de una proporción fija (foto que se expande). */
+  fill?: boolean;
   class?: string;
 }
 
-const { name, alt, aspect = '4 / 3', sizes = '(min-width: 1024px) 400px, 90vw', class: className = '' } = Astro.props;
+const {
+  name,
+  alt,
+  aspect = '4 / 3',
+  sizes = '(min-width: 1024px) 400px, 90vw',
+  fill = false,
+  class: className = '',
+} = Astro.props;
 const src = getScene(name);
 ---
 
 {src && (
-  <figure class:list={['scene relative isolate overflow-clip', className]} style={`aspect-ratio: ${aspect}`}>
-    <Image src={src} alt={alt} widths={[480, 800, 1200]} sizes={sizes} class="size-full object-cover" loading="lazy" />
+  <figure
+    class:list={['scene relative isolate overflow-clip', fill ? 'h-full' : 'drift', className]}
+    style={fill ? undefined : `aspect-ratio: ${aspect}`}
+  >
+    <Image
+      src={src}
+      alt={alt}
+      widths={[480, 800, 1200, 1456]}
+      sizes={sizes}
+      class="size-full object-cover"
+      loading="lazy"
+    />
   </figure>
 )}
 
@@ -43,5 +62,25 @@ const src = getScene(name);
   .scene::after {
     background: var(--deep);
     mix-blend-mode: screen;
+  }
+  /* Parallax: la foto se desplaza dentro de su marco, más lento que la página */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .drift {
+        view-timeline: --scene;
+      }
+      .drift > img {
+        animation: drift linear both;
+        animation-timeline: --scene;
+      }
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: scale(1.2) translateY(-8%);
+    }
+    to {
+      transform: scale(1.2) translateY(8%);
+    }
   }
 </style>
