@@ -1,0 +1,32 @@
+---
+/*
+ * Duotono de las fotos de escena como filtro SVG: sombras del color `shadow`, luces Silk.
+ * El color va dentro de la propia imagen y no en capas CSS encima: un modo oscuro forzado por el navegador
+ * aclara los fondos CSS y dejaba las fotos tapadas por un celeste casi liso.
+ * Se incluye una vez por página; SceneImage.astro elige el filtro según el tema.
+ */
+const silk = '#f3e3d4';
+const tones = [
+  { id: 'duotone-light', shadow: '#014e64' }, // --deep en claro
+  { id: 'duotone-dark', shadow: '#013b4c' }, // --deep en oscuro
+];
+const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+
+// Equivale a multiplicar por Silk y aplicar encima `shadow` en modo trama: sombra + gris * silk * (1 - sombra)
+const filters = tones.map(({ id, shadow }) => {
+  const light = channels(silk);
+  const rows = channels(shadow).map((s, i) => {
+    const slope = (light[i] * (1 - s)).toFixed(4);
+    return `${slope} 0 0 0 ${s.toFixed(4)}`;
+  });
+  return { id, values: [...rows, '0 0 0 1 0'].join(' ') };
+});
+---
+
+<svg width="0" height="0" aria-hidden="true" class="absolute">
+  {filters.map(({ id, values }) => (
+    <filter id={id} color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values={values} />
+    </filter>
+  ))}
+</svg>
