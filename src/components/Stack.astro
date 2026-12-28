@@ -2,29 +2,108 @@
 import TechLogo from './TechLogo.astro';
 import { getContent } from '../i18n';
 
+/*
+ * Scroll horizontal: la sección se fija y el scroll vertical recorre el índice de lado, un grupo por panel.
+ * Sin soporte, con movimiento reducido o en pantallas muy bajas, los grupos se leen apilados.
+ */
 const c = getContent(Astro.currentLocale);
 ---
 
-<section id={c.ids.stack} aria-labelledby="stack-title" class="tone-nebula py-24 md:py-32">
-  <div class="container-page">
-    <h2 id="stack-title" class="t-section max-w-[18ch]">
-      {c.stack.heading}
-    </h2>
-
-    <div class="mt-14 flex flex-col gap-10 md:mt-20 md:gap-9">
-      {c.stack.groups.map((group) => (
-        <div class="grid grid-cols-1 gap-x-16 gap-y-3 lg:grid-cols-12">
-          <h3 class="t-body font-semibold lg:col-span-3 lg:pt-1.5">{group.label}</h3>
-          <ul class="flex flex-wrap gap-x-8 gap-y-2.5 lg:col-span-9">
-            {group.items.map((t) => (
-              <li class="flex items-center gap-2.5 text-[clamp(1.25rem,2.1vw,1.875rem)] leading-tight font-medium tracking-[-0.02em]">
-                <TechLogo tech={t} size={24} class="shrink-0" />
-                {t.name}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+<section id={c.ids.stack} aria-labelledby="stack-title" class="stack tone-nebula">
+  <div class="runway" style={`--groups: ${c.stack.groups.length}`}>
+    <div class="stage">
+      <div class="track">
+        <h2 id="stack-title" class="intro t-section">
+          {c.stack.heading}
+        </h2>
+        {c.stack.groups.map((group) => (
+          <div class="panel">
+            <h3 class="t-lead font-semibold">{group.label}</h3>
+            <ul class="mt-5 flex flex-col gap-2.5 md:mt-7 md:gap-3">
+              {group.items.map((t) => (
+                <li class="flex items-center gap-4 text-[clamp(1.625rem,3.2vw,2.875rem)] leading-tight font-medium tracking-[-0.03em]">
+                  <TechLogo tech={t} size={32} class="shrink-0" />
+                  {t.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .stack {
+    container-type: inline-size;
+  }
+  .runway {
+    --edge: max(1.25rem, calc((100cqw - 1280px) / 2 + 2rem));
+    --panel: 80cqw;
+    --intro: 80cqw;
+  }
+  .track {
+    display: grid;
+    gap: 3.5rem;
+    padding: 6rem var(--edge);
+  }
+  @media (min-width: 768px) {
+    .runway {
+      --edge: max(2rem, calc((100cqw - 1280px) / 2 + 2rem));
+      --panel: max(24rem, 36cqw);
+      --intro: max(30rem, 46cqw);
+    }
+    .track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-block: 8rem;
+    }
+    .intro {
+      grid-column: 1 / -1;
+      max-width: 18ch;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+    @supports (animation-timeline: view()) {
+      .runway {
+        /* Un píxel de scroll vertical = un píxel de recorrido lateral */
+        --travel: calc(2 * var(--edge) + var(--intro) + var(--groups) * var(--panel) - 100cqw);
+        height: calc(100svh - 4rem + var(--travel));
+        view-timeline: --stack;
+        view-timeline-inset: 4rem 0; /* alto de la nav, donde se fija .stage */
+      }
+      .stage {
+        position: sticky;
+        top: 4rem;
+        height: calc(100svh - 4rem);
+        overflow: clip;
+      }
+      .track {
+        display: grid;
+        grid-template-columns: var(--intro);
+        grid-auto-columns: var(--panel);
+        grid-auto-flow: column;
+        align-content: center;
+        gap: 0;
+        width: max-content;
+        height: 100%;
+        padding-block: 0;
+        animation: sideways linear both;
+        animation-timeline: --stack;
+        animation-range: contain;
+      }
+      .intro {
+        grid-column: auto;
+        align-self: center;
+        max-width: none;
+        padding-right: 3rem;
+      }
+    }
+  }
+  @keyframes sideways {
+    to {
+      transform: translateX(calc(-1 * var(--travel)));
+    }
+  }
+</style>

@@ -42,9 +42,9 @@ La demo "Umbral de confianza" y la simulación del pipeline usan cuentas de mues
 | 0 | Nav | - | Barra fija de borde a borde, color de fondo | No (script vanilla del tema) |
 | 1 | Hero | `inicio` | Titular + CTA + cintas de MatchCount a sangre (`HeroFlow.astro`, SVG en build) | No |
 | 2 | Perfil | `perfil` | Bloque Nebula: texto y cuatro cifras a la izquierda, retrato de pie a la derecha | No |
-| 3 | Proyectos | `proyectos` | MatchCount abierto + demo del umbral + DashBI en bloque Nebula a sangre | `ConfidenceRouter` (`client:visible`) |
-| 4 | Experiencia | `experiencia` | Franja de tiempo a escala + detalle de cada puesto | No |
-| 5 | Stack | `stack` | Bloque Nebula: índice tipográfico grande con logos | No |
+| 3 | Proyectos | `proyectos` | MatchCount fijo a la izquierda con sus decisiones pasando a la derecha + demo del umbral + DashBI en bloque Nebula a sangre | `ConfidenceRouter` (`client:visible`) |
+| 4 | Experiencia | `experiencia` | Foto que se expande a pantalla completa + franja de tiempo a escala + detalle de cada puesto | No |
+| 5 | Stack | `stack` | Bloque Nebula fijo con recorrido horizontal: un grupo de tecnologías por panel | No |
 | 6 | Formación | `formacion` | Título + foto, y tres columnas de datos | No |
 | 7 | Contacto y pie | `contacto` | Bloque Pulse a sangre hasta el final de la página | `CopyEmail` (`client:visible`) |
 
@@ -98,6 +98,7 @@ public/
 - 2026-12-28: Núcleo de datos 3D RETIRADO por petición del dueño (se borraron `DataCore.astro`, `src/lib/dataCore.ts`, `.core-fog`, `--z-scene` y la dependencia `three`; el panel de Contacto vuelve a ser opaco). Deja sin efecto las entradas anteriores sobre el núcleo 3D. El dueño definirá después qué animación lo reemplaza; no agregar otra sin su aprobación.
 - 2026-12-28: Paleta nueva del dueño, 60/30/10 (agent.md §3): Silk (claro) o Abyss (oscuro) como fondo, Nebula en bloques completos y Pulse como contraste. Motivo: la anterior eran los colores por defecto de Tailwind y se leía como plantilla. Sustituye a las entradas anteriores sobre índigo, menta, navy y auroras. La aurora queda solo en el hero en modo oscuro; se quitó la `DataRule` bajo Perfil porque el cambio de color ya separa las secciones.
 - 2026-12-28: Rediseño de todos los componentes por petición del dueño ("quedó muy feo todo"). Motivo: con la paleta nueva seguía la estructura de plantilla (tarjetas iguales, chips, íconos en círculo, corchetes, retícula, monoespaciada). Se adopta la cinta como motivo: cada banda es un dato real. La simulación `PipelineLive` se sustituye por `HeroFlow.astro` (sin JS). Se quitan la matriz de puntos de MatchCount (repetía la cifra 4,762 de Perfil) y el marquee (repetía la lista del Stack). Reglas en agent.md §4 y §6.2; deja sin efecto las entradas anteriores sobre texturas, storytelling, wordmark de terminal y marquee.
+- 2026-12-28: Cinco animaciones de scroll definidas por el dueño (parallax, reveal, pinned, expand y scroll horizontal): "una web no debería sentirse estática, sino como un espacio que reacciona y se mueve con tu scroll". Una por sección para que no compitan; detalle en agent.md §6.2. Reemplazan al núcleo 3D. De paso se corrigió el build: Lightning CSS rompía `animation-timeline`, así que la barra de progreso y la franja de Experiencia no se animaban en producción.
 
 ## 7.1 Entorno: el proyecto vive en el Escritorio sincronizado con iCloud
 

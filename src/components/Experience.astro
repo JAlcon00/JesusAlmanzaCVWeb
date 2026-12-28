@@ -4,6 +4,7 @@ import { getContent } from '../i18n';
 
 const c = getContent(Astro.currentLocale);
 const { experience } = c;
+const current = experience.roles.find((r) => r.current);
 
 // Franja a escala: del año del primer puesto al fin del año en curso (fecha del build). 1 mes = 1/total.
 const firstYear = Math.min(...experience.roles.map((r) => r.from[0]));
@@ -22,10 +23,21 @@ const bands = experience.roles
 
 <section id={c.ids.experience} aria-labelledby="exp-title" class="overflow-x-clip py-24 md:py-32">
   <div class="container-page">
-    <h2 id="exp-title" class="t-section max-w-[20ch]">
+    <h2 id="exp-title" data-lines class="t-section max-w-[20ch]">
       {experience.heading}
     </h2>
+  </div>
 
+  {/* Expand: la oficina del puesto actual crece hasta ocupar la pantalla y abre la sección */}
+  {current && (
+    <div class="expand mt-14 md:mt-20">
+      <div class="expand-stage">
+        <SceneImage name={current.scene} alt={current.sceneAlt} fill class="expand-photo" sizes="max(100vw, 134vh)" />
+      </div>
+    </div>
+  )}
+
+  <div class="container-page">
     <!-- Repite de forma visual las fechas de cada puesto, que se leen completas abajo -->
     <div aria-hidden="true" class="strip mt-14 md:mt-20">
       {bands.map((b) => (
@@ -63,7 +75,9 @@ const bands = experience.roles
               <br />
               {role.period}
             </p>
-            <SceneImage name={role.scene} alt={role.sceneAlt} class="mt-8" sizes="(min-width: 1024px) 470px, 90vw" />
+            {role !== current && (
+              <SceneImage name={role.scene} alt={role.sceneAlt} class="mt-8" sizes="(min-width: 1024px) 470px, 90vw" />
+            )}
           </div>
           <div class="lg:col-span-7">
             <p class="t-lead font-medium">{role.intro}</p>
@@ -80,6 +94,9 @@ const bands = experience.roles
 </section>
 
 <style>
+  .expand-stage {
+    height: min(70svh, 56vw);
+  }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .band {
@@ -87,6 +104,30 @@ const bands = experience.roles
         animation-timeline: view();
         animation-range: entry 0% cover 35%;
       }
+
+      .expand {
+        height: 190svh;
+        view-timeline: --expand;
+        view-timeline-inset: 4rem 0; /* alto de la nav, donde se fija .expand-stage */
+      }
+      .expand-stage {
+        position: sticky;
+        top: 4rem;
+        height: calc(100svh - 4rem);
+      }
+      .expand-stage > :global(.expand-photo) {
+        animation: expand linear both;
+        animation-timeline: --expand;
+        animation-range: entry 30% contain 70%;
+      }
+    }
+  }
+  @keyframes expand {
+    from {
+      clip-path: inset(6% 27% 34% 27%);
+    }
+    to {
+      clip-path: inset(0);
     }
   }
 </style>

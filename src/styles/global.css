@@ -298,6 +298,36 @@
   }
 }
 
+/* Reveal: cada línea medida por scripts/lines.ts sube desde su propio borde al entrar en pantalla. */
+.line {
+  display: block;
+  overflow: clip;
+  white-space: nowrap;
+  /* Aire para los trazos descendentes, sin cambiar el interlineado */
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+.line > span {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .line {
+      view-timeline: --line;
+    }
+    .line > span {
+      animation: line-in linear both;
+      animation-timeline: --line;
+      animation-range: cover 6% cover 26%;
+    }
+  }
+}
+@keyframes line-in {
+  from {
+    transform: translateY(118%);
+  }
+}
+
 /* Demo del umbral (ConfidenceRouter.tsx) */
 .router-row {
   display: grid;

@@ -8,11 +8,11 @@ const { hero } = c;
 
 <section id={c.ids.home} aria-labelledby="hero-title" class="overflow-x-clip pt-28 md:pt-32">
   <div class="container-page">
-    <h1 id="hero-title" class="t-display">
+    <h1 id="hero-title" class="layer-near t-display">
       {`${hero.lead} ${hero.accent}`}
     </h1>
 
-    <div class="mt-8 flex flex-col gap-8 md:mt-9 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+    <div class="layer-mid mt-8 flex flex-col gap-8 md:mt-9 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
       <p class="t-lead max-w-[54ch] text-muted">{hero.sub}</p>
       <div class="flex flex-wrap gap-3">
         <a href={`#${c.ids.projects}`} class="btn btn-solid">
@@ -27,3 +27,28 @@ const { hero } = c;
 
   <HeroFlow />
 </section>
+
+<style>
+  /* Parallax: el titular va más cerca que el subtítulo, y las cintas quedan al fondo, unidas a Perfil */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .layer-near,
+      .layer-mid {
+        animation: layer-rise linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 90svh;
+      }
+      .layer-near {
+        --rise: -22svh;
+      }
+      .layer-mid {
+        --rise: -9svh;
+      }
+    }
+  }
+  @keyframes layer-rise {
+    to {
+      transform: translateY(var(--rise));
+    }
+  }
+</style>
