@@ -1,95 +1,92 @@
 ---
-import { CalendarBlankIcon as CalendarBlank, MapPinIcon as MapPin } from '@phosphor-icons/react/dist/ssr';
-import HighlightIcon from './HighlightIcon.astro';
 import SceneImage from './SceneImage.astro';
-import Words from './Words.astro';
 import { getContent } from '../i18n';
 
 const c = getContent(Astro.currentLocale);
 const { experience } = c;
+
+// Franja a escala: del año del primer puesto al fin del año en curso (fecha del build). 1 mes = 1/total.
+const firstYear = Math.min(...experience.roles.map((r) => r.from[0]));
+const lastYear = new Date().getFullYear();
+const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i);
+const total = years.length * 12;
+const at = ([year, month]: [number, number]) => ((year - firstYear) * 12 + month - 1) / total;
+const bands = experience.roles
+  .map((r) => ({
+    ...r,
+    left: at(r.from) * 100,
+    width: r.to ? (at(r.to) + 1 / total - at(r.from)) * 100 : null,
+  }))
+  .reverse();
 ---
 
-<section id={c.ids.experience} aria-labelledby="exp-title" class="py-20 md:py-28">
+<section id={c.ids.experience} aria-labelledby="exp-title" class="overflow-x-clip py-24 md:py-32">
   <div class="container-page">
-    <p class="reveal font-mono text-xs tracking-[0.08em] text-muted uppercase">{experience.eyebrow}</p>
-    <h2
-      id="exp-title"
-      class="reveal mt-4 max-w-[20ch] text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance"
-    >
-      <Words text={experience.heading} />
+    <h2 id="exp-title" class="t-section max-w-[20ch]">
+      {experience.heading}
     </h2>
 
-    <div class="relative mt-14 md:mt-20 md:pl-10">
-      <!-- Riel de la línea de tiempo: organiza los puestos y un pulso de luz lo recorre (solo desktop) -->
-      <div aria-hidden="true" class="exp-rail absolute top-0 bottom-0 left-[5px] hidden w-px bg-line-strong md:block">
-        <span class="exp-rail-fill absolute inset-0 bg-gradient-to-b from-accent to-ok"></span>
+    <!-- Repite de forma visual las fechas de cada puesto, que se leen completas abajo -->
+    <div aria-hidden="true" class="strip mt-14 md:mt-20">
+      {bands.map((b) => (
+        <div class="relative h-11 md:h-14">
+          <span
+            class:list={['band absolute inset-y-0', b.current ? 'bg-ok' : 'bg-accent-ink']}
+            style={b.width ? `left: ${b.left}%; width: ${b.width}%` : `left: ${b.left}%; right: -50vw`}
+          />
+          <span
+            class:list={[
+              'absolute inset-y-0 flex items-center px-3 text-sm font-semibold whitespace-nowrap md:px-4 md:text-lg',
+              b.current && 'text-[#011f29]',
+            ]}
+            style={`left: ${b.left + (b.width ?? 0)}%`}
+          >
+            {b.company}
+          </span>
+        </div>
+      ))}
+      <div class="mt-3 flex text-sm text-muted tabular-nums md:text-base">
+        {years.map((y) => (
+          <span class="flex-1">{y}</span>
+        ))}
       </div>
-
-      <ol class="flex flex-col gap-16 md:gap-24">
-        {experience.roles.map((role) => {
-          const current = role.current;
-          return (
-            <li class="relative grid grid-cols-1 gap-8 border-t border-line-strong pt-8 md:grid-cols-12 md:gap-12 md:pt-10">
-              {/* Nodo: menta pulsante = puesto actual (estado real), índigo hueco = puesto anterior */}
-              <span
-                aria-hidden="true"
-                class:list={[
-                  'absolute top-[3.2rem] -left-10 hidden size-[11px] rounded-full md:block',
-                  current ? 'exp-node-live bg-ok' : 'border border-accent bg-bg',
-                ]}
-              />
-              <header class="self-start md:sticky md:top-28 md:col-span-5 lg:col-span-4">
-                <h3 class="text-3xl font-semibold tracking-[-0.03em] md:text-4xl">{role.company}</h3>
-                <p class="mt-3 text-lg">
-                  {role.title}
-                  {role.titleAlt && <span class="text-muted"> ({role.titleAlt})</span>}
-                </p>
-                <div class="mt-4 flex flex-col gap-2 font-mono text-xs text-muted">
-                  <span class="inline-flex items-center gap-2">
-                    <CalendarBlank size={14} aria-hidden="true" />
-                    {role.period}
-                  </span>
-                  <span class="inline-flex items-center gap-2">
-                    <MapPin size={14} aria-hidden="true" />
-                    {role.location}
-                  </span>
-                </div>
-                <SceneImage
-                  name={role.scene}
-                  alt={role.sceneAlt}
-                  class="mt-8 max-w-[420px]"
-                  sizes="(min-width: 1024px) 380px, (min-width: 768px) 40vw, 90vw"
-                />
-              </header>
-
-              <div class="md:col-span-7 lg:col-span-7 lg:col-start-6">
-                <p class="reveal max-w-[56ch] text-lg leading-relaxed md:text-xl">{role.intro}</p>
-                <ul class="mt-10 flex flex-col gap-7">
-                  {role.items.map((item) => (
-                    <li class="reveal flex gap-4">
-                      <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-ink">
-                        <HighlightIcon name={item.icon} />
-                      </span>
-                      <p class="max-w-[58ch] pt-2.5 leading-relaxed text-muted">{item.text}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
     </div>
+
+    <ol class="mt-16 flex flex-col gap-20 md:mt-24 md:gap-28">
+      {experience.roles.map((role) => (
+        <li class="grid grid-cols-1 gap-x-16 gap-y-8 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <h3 class="t-title">{role.company}</h3>
+            <p class="t-body mt-3 text-muted">
+              {role.title}
+              {role.titleAlt && ` (${role.titleAlt})`}, {role.location}
+              <br />
+              {role.period}
+            </p>
+            <SceneImage name={role.scene} alt={role.sceneAlt} class="mt-8" sizes="(min-width: 1024px) 470px, 90vw" />
+          </div>
+          <div class="lg:col-span-7">
+            <p class="t-lead font-medium">{role.intro}</p>
+            <ul class="mt-8 flex flex-col gap-6">
+              {role.items.map((item) => (
+                <li class="t-body max-w-[62ch] text-muted">{item.text}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
 <style>
-  .exp-node-live {
-    box-shadow: 0 0 0 4px var(--ok-soft);
-  }
   @media (prefers-reduced-motion: no-preference) {
-    .exp-node-live {
-      animation: live-pulse 2.4s ease-in-out infinite;
+    @supports (animation-timeline: view()) {
+      .band {
+        animation: ribbon-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
     }
   }
 </style>

@@ -2,14 +2,14 @@
 
 export type Locale = 'es' | 'en';
 
-export type Highlight = { icon: string; text: string };
+export type Highlight = { text: string };
 
 export type Metric = { value: number; prefix?: string; suffix?: string; label: string };
 
 /** `logo` es la clave de simple-icons; si no existe (marcas retiradas), `fallback` es un glifo Phosphor. */
 export type Tech = { name: string; logo?: string; fallback?: 'code' | 'database' | 'cloud' | 'brain' | 'chart' };
 
-export type StackGroup = { label: string; icon: string; items: Tech[] };
+export type StackGroup = { label: string; items: Tech[] };
 
 export type Role = {
   company: string;
@@ -18,6 +18,9 @@ export type Role = {
   /** Nombre del puesto en el otro idioma, entre paréntesis (opcional). */
   titleAlt?: string;
   period: string;
+  /** [año, mes] de inicio y fin: dibujan la franja a escala de Experiencia. Sin `to` = puesto actual. */
+  from: [number, number];
+  to?: [number, number];
   current: boolean;
   intro: string;
   /** Imagen opcional en src/assets/scenes/<scene>.jpg */
@@ -28,26 +31,18 @@ export type Role = {
 
 export type SampleAccount = { code: string; source: string; target: string; confidence: number };
 
-export type PipelineCopy = {
+/** Textos del diagrama de cintas de la portada (HeroFlow.astro). */
+export type FlowCopy = {
   ariaLabel: string;
-  title: string;
-  titleSuffix: string;
-  pause: string;
-  resume: string;
-  stages: {
-    erp: [string, string];
-    agent: [string, string];
-    gate: [string, string];
-    review: [string, string];
-    dw: [string, string];
-    bi: [string, string];
-  };
+  caption: string;
+  source: string;
+  target: string;
   confidence: string;
-  autoApproved: string;
-  needsReview: string;
+  /** Plantilla: {t} */
+  threshold: string;
   approved: string;
-  stored: string;
-  ready: string;
+  review: [string, string];
+  warehouse: [string, string];
 };
 
 export type RouterCopy = {
@@ -55,8 +50,8 @@ export type RouterCopy = {
   automatic: string;
   inReview: string;
   listLabel: string;
-  srAutomatic: string;
-  srReview: string;
+  automaticOne: string;
+  inReviewOne: string;
   /** Plantilla serializable para la isla: {value}, {auto}, {review} */
   valueText: string;
 };
@@ -89,12 +84,10 @@ export type SiteContent = {
     cta: { contact: string; projects: string; cv: string };
     newTab: string;
     backToTop: string;
-    monogram: string;
     profileHeading: string;
     techOf: (name: string) => string;
-    technologies: string;
   };
-  hero: { eyebrow: string; lead: string; accent: string; sub: string };
+  hero: { lead: string; accent: string; sub: string };
   profile: { lead: string; body: string; detail: string };
   metrics: Metric[];
   projects: {
@@ -106,13 +99,11 @@ export type SiteContent = {
       pitch: string;
       highlights: Highlight[];
       tech: string[];
-      /** Cifra real del CV mostrada como matriz de puntos (solo escritorio). */
-      stat: { value: number; label: string; legend: string };
     };
     dashbi: { name: string; kind: string; role: string; pitch: string; highlights: Highlight[]; tech: string[] };
     router: { title: string; body: string; note: string };
   };
-  experience: { eyebrow: string; heading: string; roles: Role[] };
+  experience: { heading: string; roles: Role[] };
   stack: { heading: string; groups: StackGroup[] };
   education: {
     heading: string;
@@ -129,9 +120,10 @@ export type SiteContent = {
     languagesLabel: string;
     languages: { name: string; level: string }[];
   };
-  contact: { eyebrow: string; headline: string; body: string };
+  contact: { headline: string; body: string };
   /** Asunto y cuerpo prellenados del correo que abre el botón de contacto (mailto). */
   mail: { subject: string; body: string };
-  islands: { pipeline: PipelineCopy; router: RouterCopy; copyEmail: CopyEmailCopy };
+  flow: FlowCopy;
+  islands: { router: RouterCopy; copyEmail: CopyEmailCopy };
   samples: SampleAccount[];
 };

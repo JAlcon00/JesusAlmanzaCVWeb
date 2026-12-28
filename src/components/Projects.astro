@@ -1,177 +1,83 @@
 ---
-import { ArrowRightIcon as ArrowRight } from '@phosphor-icons/react/dist/ssr';
-import HighlightIcon from './HighlightIcon.astro';
 import ConfidenceRouter from './islands/ConfidenceRouter';
-import Words from './Words.astro';
 import { getContent } from '../i18n';
 
 const c = getContent(Astro.currentLocale);
-const { projects } = c;
-const { matchcount: mc, dashbi: db, router } = projects;
-const locale = c.locale === 'es' ? 'es-MX' : 'en-US';
-// Matriz de puntos: cada punto ≈ 10 registros reales de MatchCount. Se redondea a filas completas
-// de 34 columnas para no dejar un punto huérfano (4,762 -> 476 puntos = 14 filas, 10.004 registros por punto).
-const COLS = 34;
-const dots = Math.round(mc.stat.value / 10 / COLS) * COLS;
+const { matchcount: mc, dashbi: db, router } = c.projects;
 ---
 
-<section id={c.ids.projects} aria-labelledby="proyectos-title" class="py-20 md:py-28">
+<section id={c.ids.projects} aria-labelledby="proyectos-title" class="pt-24 md:pt-32">
   <div class="container-page">
-    <h2
-      id="proyectos-title"
-      class="reveal max-w-[18ch] text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance"
-    >
-      <Words text={projects.heading} />
+    <h2 id="proyectos-title" class="t-section max-w-[18ch]">
+      {c.projects.heading}
     </h2>
 
-    <div class="mt-12 grid grid-cols-1 gap-4 md:mt-16 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-5">
-      <!-- MatchCount: celda principal, sigue el tema de la página -->
-      <article
-        aria-labelledby="mc-title"
-        class="mc-tile scanlines reveal relative isolate flex flex-col overflow-clip rounded-2xl p-6 text-(--mc-ink) md:p-10 lg:col-span-7 lg:row-span-2"
-      >
-        <p class="font-mono text-xs text-(--mc-muted)">{mc.kind}</p>
-        <h3 id="mc-title" class="mt-3 text-4xl font-semibold tracking-[-0.035em] md:text-5xl">
-          {mc.name}
-        </h3>
-        <p class="mt-4 inline-flex w-fit items-center rounded-full border border-(--mc-line) px-3 py-1 text-xs text-(--mc-ink)/90">
-          {mc.role}
-        </p>
-        <p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-(--mc-ink)/85">{mc.pitch}</p>
-
-        <ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
-          {mc.highlights.map((h) => (
-            <li class="flex flex-col gap-3">
-              <span class="grid size-10 place-items-center rounded-full bg-(--mc-icon) text-(--mc-accent)">
-                <HighlightIcon name={h.icon} />
-              </span>
-              <p class="text-sm leading-relaxed text-(--mc-muted)">{h.text}</p>
-            </li>
-          ))}
-        </ul>
-
-        <!-- Solo escritorio: rellena el alto que deja la columna derecha con la cifra real del proyecto -->
-        <figure class="mt-12 hidden flex-1 flex-col justify-center gap-6 lg:flex">
-          <div class="flex items-end gap-5">
-            <p class="font-mono text-6xl leading-none font-medium tracking-[-0.04em] text-(--mc-stat) tabular-nums">
-              <span data-count={mc.stat.value} data-locale={locale}>
-                {mc.stat.value.toLocaleString(locale)}
-              </span>
-            </p>
-            <p class="max-w-[30ch] pb-1 text-sm leading-snug text-(--mc-muted)">{mc.stat.label}</p>
-          </div>
-          <div aria-hidden="true" class="mc-dots grid gap-[7px]">
-            {Array.from({ length: dots }, () => (
-              <span class="mc-dot" />
-            ))}
-          </div>
-          <figcaption class="font-mono text-[11px] text-(--mc-muted)">{mc.stat.legend}</figcaption>
-        </figure>
-
-        <ul class="mt-auto flex flex-wrap gap-2 pt-10" aria-label={c.ui.techOf(mc.name)}>
-          {mc.tech.map((t) => (
-            <li class="rounded-full border border-(--mc-line) px-3 py-1.5 font-mono text-xs text-(--mc-ink)/85">{t}</li>
-          ))}
-        </ul>
-      </article>
-
-      <!-- DashBI -->
-      <article
-        aria-labelledby="db-title"
-        class="tone-nebula spotlight reveal flex flex-col rounded-2xl p-6 md:p-8 lg:col-span-5"
-      >
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <p class="font-mono text-xs text-muted">{db.kind}</p>
-            <h3 id="db-title" class="mt-2 text-3xl font-semibold tracking-[-0.03em]">
-              {db.name}
-            </h3>
-          </div>
-          <p class="shrink-0 rounded-full border border-line-strong px-3 py-1 text-xs text-muted">{db.role}</p>
-        </div>
-        <p class="mt-4 leading-relaxed text-muted">{db.pitch}</p>
-        <ul class="mt-6 flex flex-col gap-4">
-          {db.highlights.map((h) => (
-            <li class="flex gap-3">
-              <HighlightIcon name={h.icon} class="mt-0.5 shrink-0 text-accent-ink" />
-              <p class="text-sm leading-relaxed">{h.text}</p>
-            </li>
-          ))}
-        </ul>
-        <ul class="mt-6 flex flex-wrap gap-2" aria-label={c.ui.techOf(db.name)}>
-          {db.tech.map((t) => (
-            <li class="rounded-full bg-surface px-3 py-1.5 font-mono text-xs text-muted">{t}</li>
-          ))}
-        </ul>
-      </article>
-
-      <!-- Demo interactiva del umbral -->
-      <article
-        aria-labelledby="router-title"
-        class="dot-grid spotlight reveal flex flex-col gap-5 rounded-2xl border border-line bg-bg p-6 md:p-8 lg:col-span-5"
-      >
-        <div>
-          <h3 id="router-title" class="text-xl font-semibold tracking-[-0.02em]">
-            {router.title}
+    <article aria-labelledby="mc-title" class="mt-16 md:mt-24">
+      <div class="grid grid-cols-1 gap-x-16 gap-y-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-6">
+          <h3 id="mc-title" class="t-product">
+            {mc.name}
           </h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{router.body}</p>
+          <p class="t-body mt-4 text-muted">
+            {mc.kind}
+            <br />
+            {mc.role}
+          </p>
         </div>
-        <div class="hud rounded-2xl border border-line bg-bg/90 p-4 md:p-6">
-          <ConfidenceRouter client:visible copy={c.islands.router} accounts={c.samples} />
-        </div>
-        <p class="flex items-center gap-2 font-mono text-[11px] text-muted">
-          <ArrowRight size={12} aria-hidden="true" />
-          {router.note}
-        </p>
-      </article>
-    </div>
+        <p class="t-lead lg:col-span-6">{mc.pitch}</p>
+      </div>
+
+      <ul class="mt-12 grid grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-2">
+        {mc.highlights.map((h) => (
+          <li class="t-body max-w-[60ch] text-muted">{h.text}</li>
+        ))}
+      </ul>
+      <ul class="mt-10 flex flex-wrap gap-x-7 gap-y-1 font-semibold" aria-label={c.ui.techOf(mc.name)}>
+        {mc.tech.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+    </article>
+
+    <!-- Demo del umbral: la única superficie redondeada de la página, porque es la que se opera -->
+    <article aria-labelledby="router-title" class="mt-16 rounded-2xl bg-surface p-6 md:mt-20 md:p-12">
+      <div class="grid grid-cols-1 gap-x-16 gap-y-4 lg:grid-cols-2 lg:items-end">
+        <h3 id="router-title" class="t-title">
+          {router.title}
+        </h3>
+        <p class="t-body text-muted">{router.body}</p>
+      </div>
+      <div class="mt-10">
+        <ConfidenceRouter client:visible copy={c.islands.router} accounts={c.samples} note={router.note} />
+      </div>
+    </article>
   </div>
+
+  <article aria-labelledby="db-title" class="tone-nebula mt-24 py-20 md:mt-32 md:py-24">
+    <div class="container-page grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <h3 id="db-title" class="t-product">
+          {db.name}
+        </h3>
+        <p class="t-body mt-4">
+          {db.kind}
+          <br />
+          {db.role}
+        </p>
+      </div>
+      <div class="lg:col-span-6">
+        <p class="t-lead font-medium">{db.pitch}</p>
+        <ul class="mt-8 flex flex-col gap-6">
+          {db.highlights.map((h) => (
+            <li class="t-body max-w-[60ch]">{h.text}</li>
+          ))}
+        </ul>
+        <ul class="mt-10 flex flex-wrap gap-x-7 gap-y-1 font-semibold" aria-label={c.ui.techOf(db.name)}>
+          {db.tech.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </article>
 </section>
-
-<style>
-  /*
-   * Tile de MatchCount: sigue el tema de la página.
-   * Claro: Silk aclarado. Oscuro: Abyss profundo. Las cifras y los puntos van en Nebula.
-   */
-  .mc-tile {
-    --mc-bg: var(--surface);
-    --mc-edge: var(--line);
-    --mc-ink: var(--ink);
-    --mc-muted: var(--muted);
-    --mc-accent: var(--accent-ink);
-    --mc-icon: var(--accent-soft);
-    --mc-line: var(--line-strong);
-    --mc-stat: var(--ok-display);
-    --mc-dot: var(--ok);
-    --scan: rgb(1 31 41 / 0.02);
-    background: var(--mc-bg);
-    box-shadow: inset 0 0 0 1px var(--mc-edge);
-  }
-
-  /* 34 columnas: 477 puntos = 14 filas; los puntos se "encienden" de izquierda a derecha al entrar en pantalla */
-  .mc-dots {
-    grid-template-columns: repeat(34, minmax(0, 1fr));
-  }
-  .mc-dot {
-    aspect-ratio: 1;
-    border-radius: 9999px;
-    background: var(--mc-dot);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .mc-dots {
-        animation: dots-sweep linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 100%;
-      }
-    }
-  }
-  @keyframes dots-sweep {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-</style>

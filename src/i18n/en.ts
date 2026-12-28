@@ -48,13 +48,10 @@ export const en: SiteContent = {
     cta: { contact: 'Get in touch', projects: 'View projects', cv: 'Download CV' },
     newTab: '(opens in a new tab)',
     backToTop: 'Back to top',
-    monogram: 'Monogram of',
     profileHeading: 'Professional profile',
     techOf: (name) => `${name} technologies`,
-    technologies: 'Technologies',
   },
   hero: {
-    eyebrow: 'Jesús Almanza · Software & Data Engineer',
     lead: 'I turn accounting data into',
     accent: 'decisions you can trust.',
     sub: 'Software and data engineer building AI agents, data warehouses and BI platforms for the financial sector.',
@@ -81,28 +78,19 @@ export const en: SiteContent = {
         "An AI agent powered by Google Gemini that maps CONTPAQi accounts to the group's standardized chart of accounts, with people kept in the loop.",
       highlights: [
         {
-          icon: 'flow',
           text: "Maps CONTPAQi ERP accounts (SQL Server) to the group's chart of accounts and loads them into a PostgreSQL data warehouse on Google Cloud SQL.",
         },
         {
-          icon: 'review',
           text: 'Classifies by confidence: low-confidence mappings are routed to human review, and reverted records are undone with a controlled rollback.',
         },
         {
-          icon: 'model',
           text: 'Built on a data model with versioned SQL migrations, income-statement views, an accounting taxonomy with an approval workflow and a data-freshness view.',
         },
         {
-          icon: 'lock',
           text: 'Secures access with least-privilege roles and read-only data contracts for downstream BI consumers.',
         },
       ],
       tech: ['Google Gemini', 'Python', 'CONTPAQi', 'SQL Server', 'PostgreSQL', 'Cloud SQL'],
-      stat: {
-        value: 4762,
-        label: 'accounting records consolidated into the data warehouse from two group companies',
-        legend: 'Each dot represents about 10 records',
-      },
     },
     dashbi: {
       name: 'DashBI',
@@ -112,11 +100,9 @@ export const en: SiteContent = {
         "The backend behind the group's financial dashboard: company-level and consolidated income statements, ready for analysis and decisions.",
       highlights: [
         {
-          icon: 'api',
           text: 'Read-only REST API with fiscal-year and closed-period logic, multi-year comparisons and target tracking.',
         },
         {
-          icon: 'shield',
           text: 'Data governance enforced through parameterized single-SELECT queries, backed by automated tests and data warehouse privilege checks.',
         },
       ],
@@ -129,7 +115,6 @@ export const en: SiteContent = {
     },
   },
   experience: {
-    eyebrow: 'Experience',
     heading: 'I run IT and still write the code.',
     roles: [
       {
@@ -137,6 +122,7 @@ export const en: SiteContent = {
         location: 'Mexico',
         title: 'IT Manager',
         period: 'Jan 2024 - Present',
+        from: [2024, 1],
         current: true,
         scene: 'olson-office',
         sceneAlt: 'Corporate finance office at dusk overlooking the city',
@@ -144,18 +130,15 @@ export const en: SiteContent = {
           'I lead technology for the entire group, including Alend SOFOM: data infrastructure, internal software development and end-user technology.',
         items: [
           {
-            icon: 'data',
             text: 'I built MatchCount and develop the DashBI backend: the chain that carries accounting data from the ERP to executive reports.',
           },
           {
-            icon: 'mentor',
             text: 'I supervise and mentor an IT intern, assigning technical tasks and reviewing deliverables.',
           },
           {
-            icon: 'network',
             text: 'I manage network infrastructure, information security and end-user support, including a preventive maintenance program for employee workstations.',
           },
-          { icon: 'automation', text: 'I built internal tools that automate manual data entry.' },
+          { text: 'I built internal tools that automate manual data entry.' },
         ],
       },
       {
@@ -163,16 +146,17 @@ export const en: SiteContent = {
         location: 'León, Gto.',
         title: 'IT Trainee',
         period: 'Jun 2022 - Jan 2023',
+        from: [2022, 6],
+        to: [2023, 1],
         current: false,
         scene: 'plastic-omnium-plant',
         sceneAlt: 'Automotive assembly line with robotic arms',
         intro:
           'I supported the technology operations of a manufacturing plant, from industrial software to equipment maintenance.',
         items: [
-          { icon: 'factory', text: 'Developed industrial software applications to streamline plant operations.' },
-          { icon: 'team', text: 'Led a team of technicians in rolling out new technology processes.' },
+          { text: 'Developed industrial software applications to streamline plant operations.' },
+          { text: 'Led a team of technicians in rolling out new technology processes.' },
           {
-            icon: 'wrench',
             text: 'Performed preventive and corrective maintenance on computer equipment and industrial systems.',
           },
         ],
@@ -206,7 +190,6 @@ export const en: SiteContent = {
     ],
   },
   contact: {
-    eyebrow: 'Contact',
     headline: 'Does your financial data need a pipeline you can trust?',
     body: "Let's talk about your ERP, your data warehouse or your BI dashboards. I work in Spanish and English.",
   },
@@ -214,36 +197,26 @@ export const en: SiteContent = {
     subject: 'Hello from your website',
     body: 'Hi Jesús,\n\n',
   },
+  flow: {
+    ariaLabel:
+      'MatchCount flow diagram: CONTPAQi ERP accounts go through a Gemini AI agent, a confidence threshold with human review for uncertain cases, a PostgreSQL data warehouse and the DashBI dashboard.',
+    caption: 'MatchCount flow simulation with sample accounts',
+    source: 'CONTPAQi account',
+    target: 'Gemini proposal',
+    confidence: 'Confidence',
+    threshold: 'Confidence threshold: {t}',
+    approved: 'Auto-approved',
+    review: ['Human review', 'Validates uncertain cases'],
+    warehouse: ['Data warehouse', 'PostgreSQL on Cloud SQL'],
+  },
   islands: {
-    pipeline: {
-      ariaLabel:
-        'MatchCount flow diagram: CONTPAQi ERP accounts go through a Gemini AI agent, a confidence threshold with human review for uncertain cases, a PostgreSQL data warehouse and the DashBI dashboard.',
-      title: 'MatchCount flow simulation',
-      titleSuffix: 'with sample accounts',
-      pause: 'Pause simulation',
-      resume: 'Resume simulation',
-      stages: {
-        erp: ['CONTPAQi', 'SQL Server ERP'],
-        agent: ['Gemini agent', 'Proposes the mapped account'],
-        gate: ['Confidence threshold', 'Minimum {t} for auto-approval'],
-        review: ['Human review', 'Validates uncertain cases'],
-        dw: ['Data warehouse', 'PostgreSQL on Cloud SQL'],
-        bi: ['DashBI', 'Income statement'],
-      },
-      confidence: 'Confidence',
-      autoApproved: 'Auto-approved',
-      needsReview: 'Needs review',
-      approved: 'Approved by accounting',
-      stored: 'Stored in the DW',
-      ready: 'Ready for reporting',
-    },
     router: {
       label: 'Confidence threshold',
       automatic: 'automatic',
       inReview: 'in human review',
       listLabel: 'Sample accounts sorted by confidence',
-      srAutomatic: ', automatic',
-      srReview: ', in human review',
+      automaticOne: 'automatic',
+      inReviewOne: 'in review',
       valueText: '{value}: {auto} automatic accounts and {review} in human review',
     },
     copyEmail: {

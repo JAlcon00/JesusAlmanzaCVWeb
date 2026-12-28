@@ -29,11 +29,7 @@ export default function CopyEmail({ email, copy: t }: { email: string; copy: Cop
   const Icon = status === 'copied' ? Check : status === 'error' ? WarningCircle : Copy;
 
   return (
-    <button
-      type="button"
-      onClick={copy}
-      className="inline-flex min-h-12 min-w-[12.5rem] items-center justify-center gap-2 rounded-full border border-line-strong px-6 font-medium whitespace-nowrap transition-[background-color,transform] duration-300 hover:bg-surface active:scale-[0.98]"
-    >
+    <button type="button" onClick={copy} className="btn btn-line min-w-[13rem]">
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={status}
@@ -41,11 +37,7 @@ export default function CopyEmail({ email, copy: t }: { email: string; copy: Cop
           animate={{ opacity: 1, y: 0 }}
           exit={reduce ? undefined : { opacity: 0, y: -6 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className={[
-            'inline-flex items-center gap-2',
-            status === 'copied' ? 'text-ok-ink' : '',
-            status === 'error' ? 'text-accent-ink' : '',
-          ].join(' ')}
+          className="inline-flex items-center gap-2"
         >
           <Icon size={18} aria-hidden="true" />
           {t[status]}

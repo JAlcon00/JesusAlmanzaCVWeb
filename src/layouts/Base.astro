@@ -2,7 +2,6 @@
 import '../styles/global.css';
 // Precarga de las fuentes latinas: evita el salto de layout cuando Geist sustituye a la fuente del sistema (CLS)
 import geistUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
-import geistMonoUrl from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
 import { getContent, homePath, locales, person } from '../i18n';
 
 interface Props {
@@ -37,7 +36,6 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="preload" as="font" type="font/woff2" href={geistUrl} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={geistMonoUrl} crossorigin />
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => (
       <link rel="alternate" hreflang={a.hreflang} href={a.href} />
@@ -76,37 +74,5 @@ const jsonLd = {
       {c.ui.skip}
     </a>
     <slot />
-
-    <script>
-      // Botones magnéticos: el CTA se inclina hacia el cursor (feedback táctil). Solo puntero fino, sin reduced-motion.
-      const finePointer = window.matchMedia('(pointer: fine)').matches;
-      const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (finePointer && !calmMotion) {
-        document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
-          el.addEventListener('pointermove', (e) => {
-            const r = el.getBoundingClientRect();
-            const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-            const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-            el.style.setProperty('--mag-x', `${(dx * 6).toFixed(1)}px`);
-            el.style.setProperty('--mag-y', `${(dy * 4).toFixed(1)}px`);
-          });
-          el.addEventListener('pointerleave', () => {
-            el.style.setProperty('--mag-x', '0px');
-            el.style.setProperty('--mag-y', '0px');
-          });
-        });
-      }
-
-      // Borde iluminado (.spotlight): escribe la posición del cursor relativa a cada tarjeta.
-      if (window.matchMedia('(pointer: fine)').matches) {
-        document.querySelectorAll<HTMLElement>('.spotlight').forEach((card) => {
-          card.addEventListener('pointermove', (e) => {
-            const r = card.getBoundingClientRect();
-            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-            card.style.setProperty('--my', `${e.clientY - r.top}px`);
-          });
-        });
-      }
-    </script>
   </body>
 </html>

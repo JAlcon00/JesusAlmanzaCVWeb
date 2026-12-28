@@ -8,7 +8,6 @@ import Stack from './Stack.astro';
 import Education from './Education.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
-import DataRule from './DataRule.astro';
 import { getContent } from '../i18n';
 
 // Composición de la portada, compartida por / (en, por defecto) y /es/ (es). El idioma sale de Astro.currentLocale.
@@ -23,7 +22,6 @@ const c = getContent(Astro.currentLocale);
   <Experience />
   <Stack />
   <Education />
-  <DataRule />
   <Contact />
 </main>
 <Footer />

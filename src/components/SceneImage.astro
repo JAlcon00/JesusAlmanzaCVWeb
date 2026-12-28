@@ -3,9 +3,8 @@ import { Image } from 'astro:assets';
 import { getScene } from '../lib/scenes';
 
 /*
- * Imagen de escena optimizada por astro:assets.
- * Busca src/assets/scenes/<name>.(jpg|jpeg|png|webp). Si no existe, no renderiza nada:
- * nunca se muestran recuadros vacíos.
+ * Imagen de escena optimizada por astro:assets, en duotono de la paleta: sombras Abyss, luces Silk.
+ * Busca src/assets/scenes/<name>.(jpg|jpeg|png|webp). Si no existe, no renderiza nada.
  */
 interface Props {
   name: string;
@@ -13,37 +12,36 @@ interface Props {
   aspect?: string;
   sizes?: string;
   class?: string;
-  /** true: sin esquinas redondeadas (imagen a sangre dentro de una tarjeta). */
-  flush?: boolean;
 }
 
-const {
-  name,
-  alt,
-  aspect = '4 / 3',
-  sizes = '(min-width: 1024px) 400px, 90vw',
-  class: className = '',
-  flush = false,
-} = Astro.props;
-
+const { name, alt, aspect = '4 / 3', sizes = '(min-width: 1024px) 400px, 90vw', class: className = '' } = Astro.props;
 const src = getScene(name);
 ---
 
 {src && (
-  <figure
-    class:list={['scene relative isolate overflow-clip bg-deep', flush ? 'rounded-none' : 'rounded-2xl', className]}
-    style={`aspect-ratio: ${aspect}; --scene-radius: ${flush ? '0px' : '1rem'}`}
-  >
+  <figure class:list={['scene relative isolate overflow-clip', className]} style={`aspect-ratio: ${aspect}`}>
     <Image src={src} alt={alt} widths={[480, 800, 1200]} sizes={sizes} class="size-full object-cover" loading="lazy" />
-    {/* Velo de marca: unifica el tono de la foto con la paleta sin tapar el contenido */}
-    <span aria-hidden="true" class="scene-veil pointer-events-none absolute inset-0" />
   </figure>
 )}
 
 <style>
-  /* Tiñe la foto con el tono de Nebula y conserva sus luces y sombras */
-  .scene-veil {
-    background: #28afcb;
-    mix-blend-mode: color;
+  .scene > img {
+    filter: grayscale(1) brightness(1.35) contrast(1.15);
+  }
+  .scene::before,
+  .scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .scene::before {
+    background: #f3e3d4;
+    mix-blend-mode: multiply;
+  }
+  .scene::after {
+    background: var(--deep);
+    mix-blend-mode: screen;
   }
 </style>

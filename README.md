@@ -12,8 +12,8 @@ Bilingual (English / Spanish), static, and built with Astro, Tailwind CSS v4 and
 
 ## Highlights
 
-- **Interactive demos.** A live simulation of the MatchCount pipeline (ERP → Gemini agent → confidence threshold → human review → data warehouse → DashBI) and a confidence-threshold slider that routes sample accounts to automatic approval or human review.
-- **Scroll storytelling.** Reading-progress bar and active section in the nav, layered hero, word-by-word headings, count-up metrics, a timeline that draws itself and images that reveal with parallax. Built with CSS scroll-driven animations and `IntersectionObserver`, with no scroll listeners.
+- **The work, shown.** A build-time SVG of the MatchCount pipeline, where each ribbon is a sample account (ERP → Gemini agent → confidence threshold → human review → data warehouse → DashBI), and a confidence-threshold slider that routes sample accounts to automatic approval or human review.
+- **Quiet motion.** The ribbons run once on load, the experience timeline draws itself to scale, and the nav shows reading progress and the active section. Built with CSS scroll-driven animations and `IntersectionObserver`, with no scroll listeners.
 - **Bilingual by design.** English at `/` and Spanish at `/es/` via Astro i18n routing, with `hreflang` alternates and a typed content contract so neither language can miss a string.
 - **Light and dark themes.** It follows the system preference and has a manual toggle. The palette keeps WCAG AA contrast in both themes.
 - **Accessible.** Semantic landmarks, skip link, visible focus, labelled controls, and `prefers-reduced-motion` respected everywhere.
@@ -26,7 +26,7 @@ Bilingual (English / Spanish), static, and built with Astro, Tailwind CSS v4 and
 | Styling | [Tailwind CSS v4](https://tailwindcss.com) with CSS custom-property tokens |
 | Interactivity | React 19 islands + [Motion](https://motion.dev) |
 | Icons | [Phosphor Icons](https://phosphoricons.com) · tech logos from [Simple Icons](https://simpleicons.org) |
-| Typography | [Geist and Geist Mono](https://vercel.com/font) (self-hosted via Fontsource) |
+| Typography | [Geist](https://vercel.com/font) (self-hosted via Fontsource) |
 
 ## Getting started
 
@@ -58,7 +58,7 @@ Every push and pull request to `main` runs the [CI workflow](.github/workflows/c
 src/
 ├── i18n/            All site copy: types.ts (contract), en.ts, es.ts, shared.ts
 ├── components/      Page sections (.astro) and visual building blocks
-│   └── islands/     Interactive React components (pipeline, threshold demo, copy email)
+│   └── islands/     Interactive React components (threshold demo, copy email)
 ├── lib/             scene image helpers
 ├── layouts/         Base.astro: head, SEO, JSON-LD, theme and global scripts
 ├── pages/           index.astro (English) and es/index.astro (Spanish)
@@ -91,7 +91,7 @@ If you connect a custom domain, update `site` in `astro.config.mjs` and the `Sit
 
 - Section images generated with Canva AI.
 - Icons by [Phosphor Icons](https://phosphoricons.com) (MIT). Technology logos by [Simple Icons](https://simpleicons.org) (CC0).
-- Geist and Geist Mono fonts by Vercel (SIL Open Font License).
+- Geist font by Vercel (SIL Open Font License).
 
 ## License
 

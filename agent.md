@@ -6,7 +6,7 @@ Este archivo es contrato. Cualquier agente (Claude u otro) que edite este proyec
 
 > Portafolio de ingeniero de software y datos para reclutadores y líderes técnicos del sector financiero, con lenguaje técnico-editorial sobrio y una pieza "viva" que demuestra el trabajo real (pipeline de MatchCount). Astro + Tailwind v4 + islas React con Motion.
 
-Dials: `DESIGN_VARIANCE 8` · `MOTION_INTENSITY 8` · `VISUAL_DENSITY 5` (auditoría final 2026-09-28: capa de scroll-storytelling; antes 8/7/5).
+Dials: `DESIGN_VARIANCE 8` · `MOTION_INTENSITY 3` · `VISUAL_DENSITY 5` (rediseño de componentes 2026-12-28: se retiró la capa cyber y de scroll-storytelling).
 
 ## 2. Stack fijo
 
@@ -16,9 +16,9 @@ Dials: `DESIGN_VARIANCE 8` · `MOTION_INTENSITY 8` · `VISUAL_DENSITY 5` (audito
 | Estilos | Tailwind v4 vía `@tailwindcss/vite` | Tokens en `src/styles/global.css` (`@theme inline`). Nada de `tailwind.config.js` |
 | Interactividad | React 19 como islas (`client:visible` por defecto, `client:load` solo sobre el pliegue) | Una isla = un archivo `.tsx` en `src/components/islands/` |
 | Animación | `motion/react` | Nunca GSAP ni Three.js en el mismo árbol |
-| Iconos | `@phosphor-icons/react`, peso `regular` (o `duotone` en iconos de 28px+) | En `.astro` importar desde `@phosphor-icons/react/dist/ssr`. En islas, desde `@phosphor-icons/react` |
+| Iconos (solo tema, correo en móvil, copiar y tecnologías sin logo) | `@phosphor-icons/react`, peso `regular` (o `duotone` en iconos de 28px+) | En `.astro` importar desde `@phosphor-icons/react/dist/ssr`. En islas, desde `@phosphor-icons/react` |
 | Logos de tecnologías | `simple-icons` (paths oficiales, render en build) | Monocromo `currentColor`. Si falta el logo (C#, SQL Server, AWS), se usa un glifo Phosphor. Nunca dibujar SVG a mano |
-| Tipografía | Geist Variable + Geist Mono Variable (`@fontsource-variable/*`, self-hosted) | Nada de Google Fonts por `<link>`, nada de Inter, nada de serif |
+| Tipografía | Geist Variable (`@fontsource-variable/geist`, self-hosted), una sola familia | Escala en `global.css`: `.t-display`, `.t-section`, `.t-product`, `.t-title`, `.t-lead`, `.t-body`. Sin monoespaciada, nada de Google Fonts por `<link>`, nada de Inter, nada de serif |
 
 Antes de importar una librería nueva: revisar `package.json`, dar el comando de instalación y justificarla aquí.
 
@@ -52,9 +52,11 @@ Reglas: los bloques `.tone-*` redefinen los tokens de todo su contenido y se ven
 
 ## 4. Sistema de forma y layout
 
-- Radios: tiles y paneles `rounded-2xl` (16px). Botones, chips y toggles `rounded-full`. Nada más.
+- **Lo redondo se opera, lo recto se lee.** Botones `rounded-full` (`.btn`, `.btn-solid`, `.btn-line`) y la demo del umbral `rounded-2xl`. Todo lo demás (bloques de color, cintas, fotos) va recto. Sin tarjetas, bordes decorativos, sombras, chips ni íconos en círculo.
+- **La cinta es el motivo de la marca.** Banda maciza que representa un dato real: una cuenta (portada), una confianza (demo) o un periodo (Experiencia). Nunca como adorno.
+- Los bloques de color van a sangre, de borde a borde de la ventana.
 - Contenedor: `max-w-[1280px] mx-auto px-5 md:px-8`.
-- Hero: `min-h-[100dvh]` prohibido `h-screen`. Padding superior máximo `pt-24`.
+- Hero: las cintas de `HeroFlow.astro` desembocan en el bloque Nebula de Perfil; no poner nada entre ambos.
 - Cada sección usa una familia de layout distinta (ver `context.md` §4). No repetir familias.
 - Todo layout multicolumna declara su colapso `< 768px` en el mismo componente.
 - Z-index solo desde la escala de `global.css` (`--z-nav`, `--z-skip`).
@@ -68,57 +70,30 @@ Reglas: los bloques `.tone-*` redefinen los tokens de todo su contenido y se ven
 ## 6. Movimiento
 
 - Toda animación responde "¿qué comunica?" (jerarquía, narrativa, feedback, cambio de estado). Si no, se quita.
-- Solo `transform` y `opacity`. Springs `stiffness 100, damping 20` o easing `[0.16, 1, 0.3, 1]`.
+- Solo `transform`, `opacity` y `clip-path` (revelado de cintas). Springs `stiffness 100, damping 20` o easing `[0.16, 1, 0.3, 1]`.
 - `prefers-reduced-motion`: obligatorio. Islas usan `useReducedMotion()`; CSS usa `@media (prefers-reduced-motion: no-preference)`.
-- Revelado al hacer scroll: CSS `animation-timeline: view()` (clase `.reveal`), cero JS.
+- Sin revelados genéricos (aparecer y subir) por sección ni efectos hover en contenido que no se opera.
 - Prohibido `window.addEventListener('scroll')` y `useState` para valores continuos.
-- Máximo un marquee en toda la página (ya está en Stack).
-- Aurora: usar siempre `<Aurora />`, nunca degradados sueltos. Solo en el hero y solo en modo oscuro, en tono Nebula. Nunca sobre Silk ni sobre bloques de color. Prohibido `filter: blur()` en capas animadas.
+- La animación que reemplace al núcleo 3D la define el dueño; no agregar otra sin su aprobación.
 
-## 6.2 Sistema de texturas "cyber-aurora" (maximalismo controlado)
-
-Cada capa tiene un tope. Si una sección nueva necesita textura, reutiliza estas; no se inventan otras sin aprobación. Utilidades en `src/styles/global.css`.
-
-| Capa | Implementación | Dónde / tope |
-|---|---|---|
-| Grano de película | `body::after` fijo, SVG `feTurbulence`, opacidad 0.05 claro / 0.07 oscuro, `z-index: var(--z-grain)` | Global, una sola capa. Nunca animado |
-| Piso de retícula | `CyberGrid.astro`, perspectiva + `translateY` en loop | Solo hero (1 instancia) |
-| Aurora | `Aurora.astro` | Solo hero, solo en oscuro (ver §6) |
-| Corchetes HUD | clase `.hud` | Máx. 3: diagrama del hero, demo de umbral, panel de contacto |
-| Scanlines CRT | clase `.scanlines` (color en `--scan`) | Tile de MatchCount; muy tenues |
-| Borde iluminado | clase `.spotlight` + script en `Base.astro` (`--mx/--my`) | Tarjetas con borde; solo puntero fino |
-| Regla de datos | `DataRule.astro` | Máx. 2 entre secciones (hoy: 1, antes de Contacto) |
-| Riel de línea de tiempo | `.exp-rail` en `Experience.astro` | Solo Experiencia; nodo Nebula = puesto actual (estado real) |
-| Eyebrow que se decodifica | `[data-decode]` en `Hero.astro` | Solo el eyebrow del hero, una vez al cargar |
-
-Reglas:
-- Retrato sin marco ni elementos decorativos detrás (rechazado por el dueño: recuadro, nombre gigante y anillo). Solo luz sin bordes.
-- Excepción consciente a la regla "sin retículas decorativas": el piso de retícula del hero existe por petición explícita del estilo cyber. No replicarlo en otras secciones.
-- Toda capa animada se congela con `prefers-reduced-motion` y anima solo `transform`/`opacity`.
-- Nunca `backdrop-filter` sobre capas animadas (el diagrama del hero está sobre la retícula en movimiento).
-
-## 6.3 Scroll-storytelling (auditoría final)
-
-Utilidades en `global.css`; todo con CSS scroll-driven animations o IntersectionObserver. Prohibido `window.addEventListener('scroll')`.
+## 6.2 Animaciones vigentes
 
 | Pieza | Implementación | Motivo |
 |---|---|---|
-| Progreso de lectura | `.nav-progress` (`animation-timeline: scroll(root)`) en la nav | Orientación |
-| Sección activa en la nav | IntersectionObserver en `Nav.astro` → `aria-current` | Orientación |
-| Hero por capas | `.hero-drift` con `--drift/--drift-scale/--drift-opacity` por capa | Profundidad al salir del hero |
-| Titulares palabra por palabra | `Words.astro` + `.reveal-words` | Jerarquía de lectura (solo h2 de sección, nunca cuerpo) |
-| Cifras que cuentan | `[data-count]` + script en `Profile.astro` | Los logros "llegan" |
-| Riel que se dibuja | `.exp-rail-fill` (`animation-timeline: view()`) | Posición en la línea de tiempo |
-| Imágenes de escena | `.scene` (clip reveal) + `.scene > img` (parallax) | Las imágenes responden al scroll |
-| Botones magnéticos | `[data-magnetic]` + script en `Base.astro` | Feedback táctil; solo CTAs primarios |
-| Iconos duotone | `weight="duotone"` en iconos ≥ 20px | Profundidad con el acento de marca |
+| Cintas de la portada | `.ribbons` en `HeroFlow.astro` (`ribbon-in`, una vez al cargar, solo escritorio) | Cuenta el recorrido del ERP al data warehouse |
+| Franja de Experiencia | `.band` (`ribbon-in` con `animation-timeline: view()`) | Dibuja la duración de cada puesto |
+| Demo del umbral | `ConfidenceRouter.tsx`, cambio de color de barra | Respuesta al control |
+| Progreso de lectura | `.nav-progress` | Orientación |
+| Sección activa en la nav | IntersectionObserver en `Nav.astro` | Orientación |
 
-Reglas: cada nueva animación debe caber en una de estas filas o justificar una nueva. Contenedores que envuelvan elementos animados con `view()` usan `overflow-clip`, nunca `overflow-hidden` (hidden crea un contenedor de scroll y congela el progreso de la animación). Todo respeta `prefers-reduced-motion` y `pointer: fine` donde aplica.
+Retirado el 2026-12-28 (no reintroducir): grano, piso de retícula, aurora, corchetes HUD, scanlines, borde iluminado, regla de datos, eyebrow que se decodifica, cursor de terminal, titulares palabra por palabra, cifras que cuentan, parallax, botones magnéticos y marquee.
+
+Retrato: sin marco ni elementos detrás (rechazado por el dueño: recuadro, nombre gigante y anillo). Va de pie sobre el borde inferior del bloque Nebula.
 
 ## 6.1 Imágenes
 
 - Toda imagen de contenido pasa por `SceneImage.astro` (o `Portrait.astro`) y vive en `src/assets/`, nunca en `public/`, para que `astro:assets` la optimice.
-- Estilo: fotografía editorial en blanco y negro teñida con Nebula por CSS (`SceneImage.astro`), sin texto legible, sin logos y sin personas. Nada de fotos de stock genéricas ni capturas de UI falsas.
+- Estilo: fotografía editorial en duotono de la paleta por CSS (`SceneImage.astro`: sombras Abyss, luces Silk), sin texto legible, sin logos y sin personas. Nada de fotos de stock genéricas ni capturas de UI falsas.
 - Cada imagen lleva `alt` descriptivo en español y proporción fija (`aspect`) para CLS 0.
 - Si una imagen no existe, no se muestra nada: prohibidos los recuadros vacíos o de relleno.
 
@@ -128,7 +103,7 @@ Reglas: cada nueva animación debe caber en una de estas filas o justificar una 
 - Nunca inventar métricas, puestos, tecnologías ni logros. Las cifras reales están en `context.md` §3. Cualquier ejemplo ficticio se etiqueta como "ejemplo ilustrativo".
 - Sin verbos de relleno (potenciar, revolucionar, elevar, sin fisuras).
 - Titulares de sección ≤ 8 palabras. Subtexto del hero ≤ 20 palabras.
-- Eyebrows (etiqueta chica en mayúsculas sobre un título): máximo 3 en toda la página y nunca dos en secciones a menos de 3 de distancia.
+- Sin eyebrows (etiqueta chica en mayúsculas sobre un título).
 - Una etiqueta por intención de CTA: contacto = "Escríbeme" / "Get in touch", proyectos = "Ver proyectos" / "View projects", descarga = "Descargar CV" / "Download CV".
 
 ## 8. Accesibilidad (no negociable)
@@ -152,6 +127,6 @@ Reglas: cada nueva animación debe caber en una de estas filas o justificar una 
 1. `npm run build` pasa sin errores (`astro check` incluido).
 2. Revisar la página en claro y oscuro, desktop (1440) y móvil (375).
 3. `grep -rn "—\|–" src/` devuelve vacío.
-4. Contar eyebrows (≤ 3) y confirmar que ninguna sección repite familia de layout.
+4. Confirmar que no hay eyebrows y que ninguna sección repite familia de layout.
 5. Probar con `prefers-reduced-motion: reduce`.
 6. Actualizar `context.md` si cambió contenido, secciones o decisiones.
